@@ -62,6 +62,21 @@ class HistoryTest {
         validate()
     }
 
+    @Test fun earliestChangeSurvivesSkippedRevisions() {
+        val rows = MutableList(30, ::candle)
+        val history = PriceHistory(rows)
+        val seen = history.revision
+        rows[29] = rows[29].copy(close = rows[29].low)
+        history.refreshTail(29)
+        rows.add(candle(30))
+        history.refreshTail(30)
+        // A reader that skipped both refreshes still learns that bar 29 changed.
+        assertEquals(29, history.changedSince(seen))
+        assertEquals(30, history.changedSince(seen + 1))
+        repeat(70) { history.refreshTail(30) }
+        assertNull(history.changedSince(seen))
+    }
+
     @Test fun queriesAndClippedTilesMatchNaiveScans() {
         val bars = List(9913, ::candle)
         val history = PriceHistory(bars)

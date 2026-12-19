@@ -92,6 +92,12 @@ internal class Stitch {
         return QuoteUpdate.Snapshot(bars.map(ExchangeCandle::toChartCandle))
     }
 
+    /** True when [next] opens the following candle and the final frame of the current one was never seen. */
+    fun missingClose(next: ExchangeCandle): Boolean {
+        val old = last ?: return false
+        return !closed && old.closeTime + 1 == next.openTime
+    }
+
     fun tick(next: ExchangeCandle, at: Long, final: Boolean): QuoteUpdate.Tick? {
         val old = checkNotNull(last)
         if (at < event || next.openTime < old.openTime) return null
@@ -133,6 +139,13 @@ public class BinancePublicFeed(private val staleMillis: Long = 30_000L) : Market
                     while (true) {
                         val update = withTimeoutOrNull(staleMillis) { updates.receiveCatching().getOrThrow() }
                             ?: error("No recent updates")
+                        if (stitch.missingClose(update.candle)) {
+                            // The snapshot ended on a candle whose final frame we never received, for example
+                            // at a candle boundary. Fetch that one candle instead of a full resynchronization.
+                            client.market.candles(symbol, request.interval, 2).data
+                                .firstOrNull { it.closeTime + 1 == update.candle.openTime }
+                                ?.let { stitch.tick(it, update.eventTime, true)?.let { tick -> emit(tick) } }
+                        }
                         stitch.tick(update.candle, update.eventTime, update.closed)?.let { emit(it) }
                     }
                 } finally {

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `BinancePublicFeed` restarts its retry delay from one second after a connection that stayed up for a minute.
+- A missed final frame at a candle boundary fetches only that candle instead of a full resynchronization.
+- Studies are recalculated from a copy of the bars, never from the live list that the main thread is changing.
+- Several ticks between two recompositions now update studies incrementally instead of recalculating the whole history.
+
 ## [0.1.1](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.1.1) · 2026-12-19
 
 - Click inside a measurement, range, ellipse or rectangle. Secondary channel lines, extensions and time zones now respond to selection.

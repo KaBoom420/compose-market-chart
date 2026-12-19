@@ -7,6 +7,7 @@ import io.github.kaboom420.indicators.Studies
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -54,6 +55,16 @@ class FeedTest {
         assertFailsWith<IllegalStateException> { s.tick(row(4), 5, false) }
         s.snapshot(listOf(row(3), row(4)))
         assertNotNull(s.tick(row(4), 7, false))
+    }
+
+    @Test fun aMissedFinalFrameNeedsOnlyThatCandle() {
+        val s = Stitch()
+        s.snapshot(listOf(row(1), row(2, 3)))
+        assertTrue(s.missingClose(row(3)))
+        assertFalse(s.missingClose(row(4)))
+        assertNotNull(s.tick(row(2, 5), 10, true))
+        assertFalse(s.missingClose(row(3)))
+        assertNotNull(s.tick(row(3), 10, false))
     }
 
     @Test fun badSnapshotLeavesTheCurrentStreamUsable() {

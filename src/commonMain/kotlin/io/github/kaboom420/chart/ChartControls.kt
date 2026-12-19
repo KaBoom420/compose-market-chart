@@ -204,9 +204,14 @@ internal class StudyBuffer(val runner: StudyRunner, val arrays: List<DoubleArray
         revision = version
     }
 
-    fun incremental(history: PriceHistory, n: Int, version: Long): Boolean {
+    fun incremental(history: PriceHistory): Boolean {
+        val n = history.size
+        val version = history.revision
+        if (version == revision && n == count) return true
         val first = maxOf(0, count - 1)
-        if (!hasCapacity(n) || n < count || version != revision + 1 || history.changedFrom < first || n - count > 2048) return false
+        // Several ticks may arrive between two runs. Only the earliest change since our revision matters.
+        val changed = if (version > revision) history.changedSince(revision) else null
+        if (!hasCapacity(n) || n < count || changed == null || changed < first || n - count > 2048) return false
         for (i in first until n) accept(i, history[i], i < n - 1)
         finish(first, n, version)
         return true
@@ -247,7 +252,7 @@ private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy
         try {
             error = null
             val old = result
-            if (old == null || !old.incremental(history, history.size, version)) {
+            if (old == null || !old.incremental(history)) {
                 val bars = List(history.size) { history[it] }
                 val calculated = withContext(Dispatchers.Default) { calculateStudy(bars, history, spec, item.values, item.source, version) }
                 if (version == history.revision) result = calculated

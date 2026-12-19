@@ -61,6 +61,7 @@ public fun candleSource(size: Int, read: (Int) -> Candle): CandleSource = object
 }
 
 internal const val FAN = 8
+private const val CHANGE_HISTORY = 64
 
 /**
  * Level zero lives in the original dataset. Higher levels hold only complete groups.
@@ -178,6 +179,18 @@ public class PriceHistory(public val source: CandleSource) : CandleSource {
 
     internal var changedFrom: Int = 0
         private set
+    // First changed index of each recent refresh, so a reader that skipped revisions can still
+    // find the earliest bar that changed since the revision it last saw.
+    private val recentChanges = IntArray(CHANGE_HISTORY)
+
+    /** Earliest index changed after [since], or null when that revision is too old to tell. */
+    internal fun changedSince(since: Long): Int? {
+        val missed = revision - since
+        if (missed < 0 || missed > CHANGE_HISTORY) return null
+        var first = Int.MAX_VALUE
+        for (r in since + 1..revision) first = min(first, recentChanges[(r % CHANGE_HISTORY).toInt()])
+        return first
+    }
     private var lastObserved: Double? = null
 
     /** Sign of the last nonzero price change. A repeated quote preserves its predecessor's color. */
@@ -216,6 +229,7 @@ public class PriceHistory(public val source: CandleSource) : CandleSource {
             validatedTime = time
         }
         changedFrom = firstChanged
+        recentChanges[((revision + 1) % CHANGE_HISTORY).toInt()] = firstChanged
         if (size == 0) {
             tickDirection = 0
             lastObserved = null
