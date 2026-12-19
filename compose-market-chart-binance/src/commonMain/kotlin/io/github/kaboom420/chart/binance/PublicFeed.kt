@@ -10,10 +10,16 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 
 /**
  * Initial REST window and subsequent candlestick subscription.
@@ -136,13 +142,30 @@ public class BinancePublicFeed(private val staleMillis: Long = 30_000L) : Market
         } finally {
             client.close()
         }
-    }.retryWhen { failure, attempt ->
-        if (failure is CancellationException || failure !is Exception) return@retryWhen false
-        val seconds = minOf(30, 1 shl minOf(attempt, 5L).toInt())
-        emit(QuoteUpdate.Retrying(seconds, if (failure is IllegalStateException) "Resynchronizing" else "Data unavailable"))
-        delay(seconds * 1_000L)
-        true
-    }
+    }.retryWithBackoff()
+}
+
+// A subscription that has delivered ticks for this long is treated as healthy again.
+internal val STABLE_FEED: Duration = 60.seconds
+
+/**
+ * Retry with exponential backoff capped at 30 seconds. The step counts consecutive failures
+ * and starts again from one second once a connection has stayed up for [STABLE_FEED].
+ */
+internal fun Flow<QuoteUpdate>.retryWithBackoff(clock: TimeSource = TimeSource.Monotonic): Flow<QuoteUpdate> = flow {
+    var failures = 0
+    var connected = clock.markNow()
+    val attempts = onStart { connected = clock.markNow() }
+        .onEach { if (failures > 0 && it is QuoteUpdate.Tick && connected.elapsedNow() >= STABLE_FEED) failures = 0 }
+        .retryWhen { failure, _ ->
+            if (failure is CancellationException || failure !is Exception) return@retryWhen false
+            val seconds = minOf(30, 1 shl minOf(failures, 5))
+            failures++
+            emit(QuoteUpdate.Retrying(seconds, if (failure is IllegalStateException) "Resynchronizing" else "Data unavailable"))
+            delay(seconds * 1_000L)
+            true
+        }
+    emitAll(attempts)
 }
 
 /**

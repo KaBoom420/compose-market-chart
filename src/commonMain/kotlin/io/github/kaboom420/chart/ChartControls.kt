@@ -213,10 +213,12 @@ internal class StudyBuffer(val runner: StudyRunner, val arrays: List<DoubleArray
     }
 }
 
+// Runs off the main thread, so it reads an immutable copy of the bars taken by the caller.
+// A live source keeps changing its last rows while the calculation is in progress.
 internal suspend fun calculateStudy(
-    history: PriceHistory, spec: StudySpec, params: Map<String, Double>, source: Source?, version: Long,
+    bars: List<Candle>, history: PriceHistory, spec: StudySpec, params: Map<String, Double>, source: Source?, version: Long,
 ): StudyBuffer {
-    val n = history.size
+    val n = bars.size
     val runner = spec.open(params, source ?: spec.source)
     val storage = StudyBuffer(runner, List(spec.outputs.size) { DoubleArray(n + minOf(8192, maxOf(32, n / 8))) })
     var available = false
@@ -226,7 +228,7 @@ internal suspend fun calculateStudy(
             if (version != history.revision) throw CancellationException("Price series changed during calculation")
             yield()
         }
-        storage.accept(i, history[i], i < n - 1)
+        storage.accept(i, bars[i], i < n - 1)
         if (!available && storage.arrays.any { it[i].isFinite() }) available = true
     }
     if (!available && n > 0 && (spec.id == "DELTA" || spec.id == "CVD")) {
@@ -246,7 +248,8 @@ private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy
             error = null
             val old = result
             if (old == null || !old.incremental(history, history.size, version)) {
-                val calculated = withContext(Dispatchers.Default) { calculateStudy(history, spec, item.values, item.source, version) }
+                val bars = List(history.size) { history[it] }
+                val calculated = withContext(Dispatchers.Default) { calculateStudy(bars, history, spec, item.values, item.source, version) }
                 if (version == history.revision) result = calculated
             }
         } catch (e: CancellationException) {
@@ -264,7 +267,7 @@ private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy
 /**
  * Compute all enabled studies without blocking the main composition on long histories.
  * A replacement of the most recent bar reuses the existing runner and the indexed outputs.
- * Price sources must allow reads on the selected platform's default coroutine dispatcher.
+ * Each full calculation reads a copy of the bars taken on the composition thread.
  */
 @Composable
 public fun rememberStudyLayers(history: PriceHistory, controls: ChartControls): StudyLayers {
