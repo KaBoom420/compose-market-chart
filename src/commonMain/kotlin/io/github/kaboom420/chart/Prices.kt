@@ -48,6 +48,25 @@ public interface CandleSource {
     public operator fun get(index: Int): Candle
 }
 
+/**
+ * A fixed, thread-safe series. The size and every returned [Candle] must remain stable.
+ *
+ * Implement this interface for a read-only column store or memory map. Automatic studies
+ * can read it directly on a worker without copying the entire history to the UI thread.
+ * Use [CandleSource] for a mutable live feed and call [PriceHistory.refreshTail] after updates.
+ */
+public interface ImmutableCandleSource : CandleSource
+
+/**
+ * Expose [size] rows of immutable history. [read] may run concurrently on multiple dispatchers.
+ * Both the data and the lookup must remain valid while the chart or its studies use them.
+ */
+public fun immutableCandleSource(size: Int, read: (Int) -> Candle): ImmutableCandleSource =
+    object : ImmutableCandleSource {
+        override val size: Int = size.also { require(it >= 0) }
+        override fun get(index: Int): Candle = read(index)
+    }
+
 /** Use existing [bars] without copying their contents. */
 public fun candleSource(bars: List<Candle>): CandleSource = object : CandleSource {
     override val size: Int get() = bars.size

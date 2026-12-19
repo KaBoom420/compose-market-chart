@@ -4,7 +4,7 @@
 
 ## Verify a download
 
-Download [SHA256SUMS](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/SHA256SUMS) and the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip) from the same release. The starter includes the source, tested examples and the local Maven repository under `build/staging`. The separately downloadable [Dokka archive](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-dokka.zip) contains offline API documentation. The automatic GitHub source archives do not include prebuilt artifacts.
+Download [SHA256SUMS](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/SHA256SUMS) and the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-starter.zip) from the same release. The starter includes the source, tested examples and the local Maven repository under `build/staging`. The separately downloadable [Dokka archive](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-dokka.zip) contains offline API documentation. The automatic GitHub source archives do not include prebuilt artifacts.
 
 ```sh
 # Linux, with just the starter and the checksum list
@@ -28,14 +28,16 @@ python3 tools/verify_publication.py
 
 After the initial downloads, application tests use fixed data by default. Some Gradle tasks still resolve dependencies. `check` compares the public API against checked-in signatures. Use `updateKotlinAbi` deliberately after reviewing an API change. Dokka treats missing documentation warnings as errors.
 
+Move an old `.market-deps` directory aside before bootstrapping a new version. The script checks published archives against the pinned SHA-256 values.
+
 ## Verification matrix
 
-| Target | Checked for 0.1.1 |
+| Target | Checked for 0.3.0 |
 | --- | --- |
 | JVM on Linux and macOS Arm64 | Shared assertions, a four-year synthetic data index, Compose UI tests, extra tabs, controls and provider discovery |
-| Android | Host tests and 28 instrumented common tests on an API 34 emulator |
-| iOS | 28 common tests on an Arm64 iOS simulator, and compilation for Arm64 devices |
-| Browser | 28 common tests compiled to Kotlin/Wasm and run in headless Chrome |
+| Android | Host tests and 35 instrumented common tests on an API 34 emulator |
+| iOS | 35 common tests on an Arm64 iOS simulator, and compilation for Arm64 devices |
+| Browser | 35 common tests compiled to Kotlin/Wasm and run in headless Chrome |
 | Public feed, optional | JVM and Chrome candle snapshot and stream, with separate browser REST and WebSocket probes |
 | Distribution | Both modules, each with KMP metadata, JVM, Android, iOS Arm64, iOS Simulator Arm64 and Wasm JS publications |
 
@@ -78,11 +80,11 @@ One Linux x86-64 software-rendering run used a 1440 × 900 Compose scene at dens
 
 | View | Maximum price tiles | Maximum raw bar reads | Median | 95th percentile |
 | --- | ---: | ---: | ---: | ---: |
-| 140 bars | 140 | 222 | 5.95 ms | 6.77 ms |
-| 16,384 bars | 270 | 22 | 9.31 ms | 9.58 ms |
-| Four-year overview | 549 | 23 | 20.16 ms | 21.02 ms |
+| 140 bars | 140 | 222 | 6.13 ms | 6.91 ms |
+| 16,384 bars | 270 | 22 | 9.81 ms | 10.77 ms |
+| Four-year overview | 549 | 23 | 20.38 ms | 20.93 ms |
 
-Building the price index took about 102 ms in this run. Generating and indexing the five sample series and positions took another 208 ms. The raw read count includes axes and position labels as well as candles. The series are already calculated for these timings. History downloads, parsing, strategy execution, viewport customizations and OS event delivery are outside the measured interval.
+Building the price index took about 92 ms in this run. Generating and indexing the five sample series and positions took another 226 ms. The raw read count includes axes and position labels as well as candles. The series are already calculated for these timings. History downloads, parsing, strategy execution, viewport customizations and OS event delivery are outside the measured interval.
 
 ### Why the overview costs less than a full scan
 

@@ -151,6 +151,8 @@ abstract interface io.github.kaboom420.chart/CandleSource { // io.github.kaboom4
     abstract fun get(kotlin/Int): io.github.kaboom420.chart/Candle // io.github.kaboom420.chart/CandleSource.get|get(kotlin.Int){}[0]
 }
 
+abstract interface io.github.kaboom420.chart/ImmutableCandleSource : io.github.kaboom420.chart/CandleSource // io.github.kaboom420.chart/ImmutableCandleSource|null[0]
+
 final class io.github.kaboom420.chart/Anchor { // io.github.kaboom420.chart/Anchor|null[0]
     constructor <init>(kotlin/Int, kotlin/Double) // io.github.kaboom420.chart/Anchor.<init>|<init>(kotlin.Int;kotlin.Double){}[0]
 
@@ -1235,6 +1237,7 @@ final fun io.github.kaboom420.chart/ReplayBar(io.github.kaboom420.chart/BarRepla
 final fun io.github.kaboom420.chart/TradeInspector(io.github.kaboom420.chart/Trade, kotlin/Double, androidx.compose.ui/Modifier?, io.github.kaboom420.chart/ChartOptions?, kotlin/Function1<kotlin/Int, kotlin/Long?>?, kotlin/Boolean, kotlin/Function0<kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, kotlin/Function3<io.github.kaboom420.chart/Trade, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.kaboom420.chart/TradeInspector|TradeInspector(io.github.kaboom420.chart.Trade;kotlin.Double;androidx.compose.ui.Modifier?;io.github.kaboom420.chart.ChartOptions?;kotlin.Function1<kotlin.Int,kotlin.Long?>?;kotlin.Boolean;kotlin.Function0<kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;kotlin.Function3<io.github.kaboom420.chart.Trade,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun io.github.kaboom420.chart/candleSource(kotlin.collections/List<io.github.kaboom420.chart/Candle>): io.github.kaboom420.chart/CandleSource // io.github.kaboom420.chart/candleSource|candleSource(kotlin.collections.List<io.github.kaboom420.chart.Candle>){}[0]
 final fun io.github.kaboom420.chart/candleSource(kotlin/Int, kotlin/Function1<kotlin/Int, io.github.kaboom420.chart/Candle>): io.github.kaboom420.chart/CandleSource // io.github.kaboom420.chart/candleSource|candleSource(kotlin.Int;kotlin.Function1<kotlin.Int,io.github.kaboom420.chart.Candle>){}[0]
+final fun io.github.kaboom420.chart/immutableCandleSource(kotlin/Int, kotlin/Function1<kotlin/Int, io.github.kaboom420.chart/Candle>): io.github.kaboom420.chart/ImmutableCandleSource // io.github.kaboom420.chart/immutableCandleSource|immutableCandleSource(kotlin.Int;kotlin.Function1<kotlin.Int,io.github.kaboom420.chart.Candle>){}[0]
 final fun io.github.kaboom420.chart/installedStudies(): io.github.kaboom420.indicators/StudyLibrary? // io.github.kaboom420.chart/installedStudies|installedStudies(){}[0]
 final fun io.github.kaboom420.chart/io_github_kaboom420_chart_Anchor$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart/io_github_kaboom420_chart_Anchor$stableprop_getter|io_github_kaboom420_chart_Anchor$stableprop_getter(){}[0]
 final fun io.github.kaboom420.chart/io_github_kaboom420_chart_BarReplay$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart/io_github_kaboom420_chart_BarReplay$stableprop_getter|io_github_kaboom420_chart_BarReplay$stableprop_getter(){}[0]

@@ -4,7 +4,7 @@
 
 ## Install the artifacts
 
-Download and [verify](testing.md#verify-a-download) the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip). Extract it, enter the directory and run `python3 tools/bootstrap.py`. It checks two independent companion releases against pinned SHA-256 digests, then installs their Maven repositories into `.market-deps`. To use files you already downloaded, run `python3 tools/bootstrap.py --archives /path/to/archives` with the original starter filenames in that directory.
+Download and [verify](testing.md#verify-a-download) the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-starter.zip). Extract it, enter the directory and run `python3 tools/bootstrap.py`. It checks two independent companion releases against pinned SHA-256 digests, then installs their Maven repositories into `.market-deps`. To use files you already downloaded, run `python3 tools/bootstrap.py --archives /path/to/archives` with the original starter filenames in that directory.
 
 Copy the following directories into your application root. The directory you copy should contain `io/github/kaboom420` as its first package path.
 
@@ -37,15 +37,15 @@ In a Compose Multiplatform project, choose a dependency set in `build.gradle.kts
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kaboom420:compose-market-chart:0.1.1")
+            implementation("io.github.kaboom420:compose-market-chart:0.3.0")
             // Optional. Remove this line for a renderer and the study interfaces alone.
-            implementation("io.github.kaboom420:kmp-market-indicators:0.1.0")
+            implementation("io.github.kaboom420:kmp-market-indicators:0.3.0")
         }
     }
 }
 ```
 
-For the live shortcut use `implementation("io.github.kaboom420:compose-market-chart-binance:0.1.1")` instead. It brings in the chart, the indicator engine and Binance KMP Connector 0.2.0. Use the root coordinates and allow Gradle to select the target variant. The [example](../examples) uses only staged artifacts, so it doubles as an independent consumer test.
+For the live shortcut use `implementation("io.github.kaboom420:compose-market-chart-binance:0.3.0")` instead. It brings in the chart, the indicator engine and Binance KMP Connector 0.3.0. Use the root coordinates and allow Gradle to select the target variant. The [example](../examples) uses only staged artifacts, so it doubles as an independent consumer test.
 
 The releases use Kotlin 2.5.0, Compose Multiplatform 1.13.0 and Java 17 bytecode on the JVM. Android requires API 26 or higher. Include the relevant Compose platform runtime in the application, such as `compose.desktop.currentOs` on desktop. For network access Android needs `<uses-permission android:name="android.permission.INTERNET" />` in the application manifest. Apple targets are Arm64.
 
@@ -81,7 +81,7 @@ fun EtherPrice() {
 }
 ```
 
-The default adapter uses public [USDⓈ-M candles](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data) and a [candlestick stream](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#kline-candlestick-streams). A cumulative update replaces the last bar. A missing final, time gap or stalled feed initiates a fresh REST snapshot. While reconnecting, the last price may be stale. `status = false` hides the status row. `toolbar = false` hides the independent chart controls.
+The default adapter uses public [USDⓈ-M candles](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data) and a [candlestick stream](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market#kline-candlestick-streams). A cumulative update replaces the last bar. A single missing close triggers a two-candle REST request. A larger gap, an unsuccessful repair or a stalled feed triggers a fresh snapshot. While reconnecting, the last price may be stale. `status = false` hides the status row. `toolbar = false` hides the independent chart controls.
 
 Every mounted shortcut owns a subscription. For many views of one symbol, share a single feed upstream or keep one chart mounted and switch its active history. The supplied adapter neither authenticates nor submits trades. Web requests run under the browser's network rules. Do not put private credentials into a web app.
 
@@ -90,10 +90,12 @@ Every mounted shortcut owns a subscription. For many views of one symbol, share 
 Make a `PriceHistory` once when loading history, off the UI thread for large datasets. Both a list and a random-access source are supported.
 
 ```kotlin
-val history = PriceHistory(candleSource(rowCount) { i ->
+val history = PriceHistory(immutableCandleSource(rowCount) { i ->
     Candle(time[i], open[i], high[i], low[i], close[i], volume[i])
 })
 ```
+
+Use `immutableCandleSource` or implement `ImmutableCandleSource` when the underlying columns and size never change and concurrent reads are safe. Chart studies can read them directly on a worker. For a live list, use `PriceHistory(list)` or `candleSource`. Full calculations share one snapshot per revision and yield during capture. Ordinary tail updates reuse the previous calculations.
 
 Times are UTC epoch milliseconds in nondecreasing order. Non-time charts can repeat times. High and low must contain open and close. Supply `turnover` for actual quote volume and `buyVolume` for the aggressor buy quantity when available. Do not enter zeros to represent missing data.
 
@@ -142,7 +144,7 @@ fun WithStudies(history: PriceHistory) {
 }
 ```
 
-A key identifies a particular instance. Use `controls.add`, `toggle`, `put`, `remove` or `move` for custom controls. Options supplied to `rememberChartControls` initialize the instance. After composition, update `controls.options` directly. With controls present they own display options. The [indicator catalogue](https://github.com/KaBoom420/kmp-market-indicators/blob/v0.1.0/docs/catalogue.md) lists identifiers, parameter spelling and outputs.
+A key identifies a particular instance. Use `controls.add`, `toggle`, `put`, `remove` or `move` for custom controls. Options supplied to `rememberChartControls` initialize the instance. After composition, update `controls.options` directly. With controls present they own display options. The [indicator catalogue](https://github.com/KaBoom420/kmp-market-indicators/blob/v0.3.0/docs/catalogue.md) lists identifiers, parameter spelling and outputs.
 
 For independent overlays, use `Plot("Model", Samples(values))`. A NaN breaks the line. Supply `Pane` for its own scale and guides. Plot values share the raw index axis. Reuse `Samples` until its input changes. Call `refreshTail(firstChanged, newSize)` after updating a backing array. Indicators are evaluated from the source, including while price bodies show Heikin-Ashi values.
 

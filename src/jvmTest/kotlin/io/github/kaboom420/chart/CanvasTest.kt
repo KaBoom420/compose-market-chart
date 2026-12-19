@@ -210,7 +210,7 @@ class CanvasTest {
         val controls = ChartControls(library = null)
         ui.setContent { MarketChart(history, Modifier.fillMaxSize(), controls = controls) }
         ui.onNodeWithText("Indicators").performClick()
-        ui.onNodeWithText("kmp-market-indicators:0.1.0", substring = true).assertIsDisplayed()
+        ui.onNodeWithText("kmp-market-indicators:0.3.0", substring = true).assertIsDisplayed()
         ui.onNodeWithText("Done").performClick()
         ui.onNodeWithText("Settings").performClick()
         ui.onNodeWithText("Area").performClick()

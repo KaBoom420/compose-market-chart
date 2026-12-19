@@ -500,6 +500,9 @@ public final class io/github/kaboom420/chart/Guide {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class io/github/kaboom420/chart/ImmutableCandleSource : io/github/kaboom420/chart/CandleSource {
+}
+
 public final class io/github/kaboom420/chart/LevelAlert {
 	public static final field $stable I
 	public fun <init> (DLio/github/kaboom420/chart/Crossing;)V
@@ -632,6 +635,7 @@ public final class io/github/kaboom420/chart/PriceScale : java/lang/Enum {
 public final class io/github/kaboom420/chart/PricesKt {
 	public static final fun candleSource (ILkotlin/jvm/functions/Function1;)Lio/github/kaboom420/chart/CandleSource;
 	public static final fun candleSource (Ljava/util/List;)Lio/github/kaboom420/chart/CandleSource;
+	public static final fun immutableCandleSource (ILkotlin/jvm/functions/Function1;)Lio/github/kaboom420/chart/ImmutableCandleSource;
 }
 
 public final class io/github/kaboom420/chart/Protection {

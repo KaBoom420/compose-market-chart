@@ -361,7 +361,7 @@ private fun Catalogue(controls: ChartControls, state: ChartState) {
         UiText("Add KMP Market Indicators to use the built-in studies.", c.text, bold = true, size = 15)
         UiText("Install the GitHub release repository, then add this dependency to your source set.", c.muted)
         SelectionContainer {
-            UiText("implementation(\"io.github.kaboom420:kmp-market-indicators:0.1.0\")", c.selection)
+            UiText("implementation(\"io.github.kaboom420:kmp-market-indicators:0.3.0\")", c.selection)
         }
         UiText("JVM and Android discover the provider automatically. On iOS and WebAssembly, pass library = Studies to rememberChartControls.", c.muted)
         return

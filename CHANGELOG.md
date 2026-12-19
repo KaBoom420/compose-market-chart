@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## [0.3.0](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.3.0) · 2026-12-20
 
+- The live shortcut uses the 0.3.0 indicator library and the unified `BinanceClient`.
+- Added `ImmutableCandleSource` and `immutableCandleSource` for direct, concurrent study reads from fixed histories.
 - `BinancePublicFeed` restarts its retry delay from one second after a connection that stayed up for a minute.
 - A missed final frame at a candle boundary fetches only that candle instead of a full resynchronization.
-- Studies are recalculated from a copy of the bars, never from the live list that the main thread is changing.
+- For live data, full study calculations share a single copy per revision. The capture yields between chunks and rejects mixed revisions.
 - Several ticks between two recompositions now update studies incrementally instead of recalculating the whole history.
 
 ## [0.1.1](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.1.1) · 2026-12-19

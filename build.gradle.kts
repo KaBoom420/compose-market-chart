@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.1.1"
+version = "0.3.0"
 
 kotlin {
     explicitApi()
@@ -63,7 +63,7 @@ kotlin {
         // The Android KMP plugin owns its source tree outside Kotlin's default template.
         getByName("androidMain").dependsOn(getByName("jvmSharedMain"))
         commonMain.dependencies {
-            api("io.github.kaboom420:kmp-market-indicators-api:0.1.0")
+            api("io.github.kaboom420:kmp-market-indicators-api:0.3.0")
             api("org.jetbrains.compose.runtime:runtime:${libs.versions.compose.get()}")
             api("org.jetbrains.compose.ui:ui:${libs.versions.compose.get()}")
             implementation("org.jetbrains.compose.foundation:foundation:${libs.versions.compose.get()}")
@@ -71,7 +71,10 @@ kotlin {
         jvmTest.dependencies {
             implementation("org.jetbrains.compose.ui:ui-test-junit4-desktop:${libs.versions.compose.get()}")
         }
-        commonTest.dependencies { implementation(kotlin("test")) }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+        }
         getByName("androidDeviceTest").dependencies { implementation(libs.android.runner) }
     }
 }
@@ -175,6 +178,9 @@ tasks.withType<Test>().configureEach {
     if (name == "jvmTest") {
         maxHeapSize = "2g"
         systemProperty("skiko.renderApi", "SOFTWARE")
-        inputs.property("chartBenchmark", providers.environmentVariable("CHART_BENCHMARK").orElse("false"))
+        val measure = providers.environmentVariable("CHART_BENCHMARK").map { it == "true" }.orElse(false)
+        inputs.property("chartBenchmark", measure)
+        outputs.upToDateWhen { !measure.get() }
+        outputs.doNotCacheIf("Local rendering measurements") { measure.get() }
     }
 }

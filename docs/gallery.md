@@ -66,7 +66,7 @@ MarketChart(history, layers = listOf(volume.profileLayer(), volume.footprintLaye
 
 The footprint color indicates the sign of buy volume minus sell volume. Intensity reflects total size. At high zoom, quantities read **sell × buy**. At low zoom the layer skips cells below the configured bar width, keeping panning responsive. Build the immutable index once per dataset. Prefer pre-aggregated cells for tick archives. The chart cannot infer aggressor direction, hidden orders or a liquidation map from candles.
 
-## Coverage in 0.1.1
+## Coverage in 0.3.0
 
 | Capability | Scope |
 | --- | --- |

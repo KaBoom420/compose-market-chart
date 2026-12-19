@@ -1,6 +1,6 @@
 package io.github.kaboom420.chart.binance
 
-import io.github.kaboom420.binance.BinanceFutures
+import io.github.kaboom420.binance.BinanceClient
 import io.github.kaboom420.binance.Interval
 import io.github.kaboom420.binance.Symbol
 import kotlinx.coroutines.Dispatchers
@@ -17,10 +17,10 @@ import kotlin.time.Duration.Companion.seconds
 class PublicBrowserTest {
     @Test fun publicRest() = runTest(timeout = 35.seconds) {
         withContext(Dispatchers.Default) {
-            val client = BinanceFutures()
+            val client = BinanceClient()
             try {
                 val bars = withTimeout(25_000) {
-                    client.market.candles(Symbol("BTCUSDT"), Interval.M15, 5).data
+                    client.usdFutures.market.candles(Symbol("BTCUSDT"), Interval.M15, 5).data
                 }
                 assertEquals(5, bars.size)
                 println("Browser REST: ${bars.size} bars")
@@ -30,10 +30,10 @@ class PublicBrowserTest {
 
     @Test fun publicWebSocket() = runTest(timeout = 35.seconds) {
         withContext(Dispatchers.Default) {
-            val client = BinanceFutures()
+            val client = BinanceClient()
             try {
                 val update = withTimeout(25_000) {
-                    client.streams.candles(Symbol("BTCUSDT"), Interval.M15).first()
+                    client.usdFutures.streams.candles(Symbol("BTCUSDT"), Interval.M15).first()
                 }
                 assertTrue(update.candle.close.text.toDouble() > 0.0)
                 println("Browser WS: ${update.eventTime}")

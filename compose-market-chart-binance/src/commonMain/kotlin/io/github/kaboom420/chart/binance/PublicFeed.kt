@@ -1,6 +1,6 @@
 package io.github.kaboom420.chart.binance
 
-import io.github.kaboom420.binance.BinanceFutures
+import io.github.kaboom420.binance.BinanceClient
 import io.github.kaboom420.binance.Candle as ExchangeCandle
 import io.github.kaboom420.binance.Interval
 import io.github.kaboom420.binance.Symbol
@@ -115,8 +115,9 @@ internal class Stitch {
 }
 
 /**
- * Keyless, public USDⓈ-M REST and WebSocket feed. A missing final, a gap or a silent socket
- * forces a new snapshot. The feed never constructs authenticated clients or submits orders.
+ * Keyless, public USDⓈ-M REST and WebSocket feed. One missing close triggers a two-bar
+ * [REST request](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#kline-candlestick-data).
+ * A longer gap or a stalled socket requires a fresh snapshot. No account access or orders.
  *
  * [Binance public market data](https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/general-info)
  *
@@ -127,14 +128,14 @@ public class BinancePublicFeed(private val staleMillis: Long = 30_000L) : Market
 
     /** Subscribe to public candles with capped retries and explicit stale status. */
     override fun observe(request: MarketRequest): Flow<QuoteUpdate> = flow<QuoteUpdate> {
-        val client = BinanceFutures()
-        try {
+        BinanceClient().use { client ->
+            val futures = client.usdFutures
             val symbol = Symbol(request.symbol.uppercase())
             val stitch = Stitch()
-            val bars = client.market.candles(symbol, request.interval, request.limit).data
+            val bars = futures.market.candles(symbol, request.interval, request.limit).data
             emit(stitch.snapshot(bars))
             coroutineScope {
-                val updates = client.streams.candles(symbol, request.interval).produceIn(this)
+                val updates = futures.streams.candles(symbol, request.interval).produceIn(this)
                 try {
                     while (true) {
                         val update = withTimeoutOrNull(staleMillis) { updates.receiveCatching().getOrThrow() }
@@ -142,7 +143,7 @@ public class BinancePublicFeed(private val staleMillis: Long = 30_000L) : Market
                         if (stitch.missingClose(update.candle)) {
                             // The snapshot ended on a candle whose final frame we never received, for example
                             // at a candle boundary. Fetch that one candle instead of a full resynchronization.
-                            client.market.candles(symbol, request.interval, 2).data
+                            futures.market.candles(symbol, request.interval, 2).data
                                 .firstOrNull { it.closeTime + 1 == update.candle.openTime }
                                 ?.let { stitch.tick(it, update.eventTime, true)?.let { tick -> emit(tick) } }
                         }
@@ -152,8 +153,6 @@ public class BinancePublicFeed(private val staleMillis: Long = 30_000L) : Market
                     updates.cancel()
                 }
             }
-        } finally {
-            client.close()
         }
     }.retryWithBackoff()
 }

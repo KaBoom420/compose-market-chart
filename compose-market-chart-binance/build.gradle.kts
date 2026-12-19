@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "io.github.kaboom420"
-version = "0.1.1"
+version = "0.3.0"
 
 kotlin {
     explicitApi()
@@ -48,8 +48,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":"))
-            api("io.github.kaboom420:kmp-market-indicators:0.1.0")
-            api("io.github.kaboom420:binance-kmp-connector:0.2.0")
+            api("io.github.kaboom420:kmp-market-indicators:0.3.0")
+            api("io.github.kaboom420:binance-kmp-connector:0.3.0")
             api("org.jetbrains.compose.runtime:runtime:${libs.versions.compose.get()}")
             api("org.jetbrains.compose.ui:ui:${libs.versions.compose.get()}")
             implementation("org.jetbrains.compose.foundation:foundation:${libs.versions.compose.get()}")
@@ -66,6 +66,14 @@ kotlin {
             getByName("wasmJsTest").kotlin.srcDir("src/publicBrowserTest/kotlin")
         }
     }
+}
+
+// An explicit network probe must perform fresh I/O even when offline tests are cached.
+val publicProbe = providers.environmentVariable("RUN_PUBLIC_FEED").map { it == "true" }.orElse(false)
+tasks.matching { it.name == "jvmTest" || it.name == "wasmJsBrowserTest" }.configureEach {
+    inputs.property("publicProbe", publicProbe)
+    outputs.upToDateWhen { !publicProbe.get() }
+    outputs.doNotCacheIf("Opt-in public market checks") { publicProbe.get() }
 }
 
 // If both are explicitly requested, verify only after writing the new baseline.

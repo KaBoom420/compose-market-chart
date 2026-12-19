@@ -1,17 +1,65 @@
 package io.github.kaboom420.chart
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import kotlin.math.abs
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class HistoryTest {
     private fun candle(i: Int): Candle {
         val p = (i % 173).toDouble()
         return Candle(i.toLong() * 60000, p, p + 1, p - 2, p + 0.5, 0.5 * (i % 29))
+    }
+
+    @Test fun immutableStudySnapshotBorrowsColumnsWithoutReadingRows() = runTest {
+        var reads = 0
+        val source = immutableCandleSource(20_000) { i -> reads++; candle(i) }
+        val history = PriceHistory(source)
+        reads = 0
+        val input = StudySnapshot(history)
+        assertSame(source, input.bars())
+        assertEquals(0, reads)
+        assertEquals(candle(101), input.bars()[101])
+        assertEquals(1, reads)
+    }
+
+    @Test fun studiesShareOneStableSnapshotOfMutableBars() = runTest {
+        val rows = MutableList(8_200, ::candle)
+        var reads = 0
+        val history = PriceHistory(candleSource(rows.size) { i -> reads++; rows[i] })
+        reads = 0
+        val input = StudySnapshot(history)
+        val a = async { input.bars() }
+        val b = async { input.bars() }
+        val captured = a.await()
+        assertSame(captured, b.await())
+        assertEquals(rows.size, reads)
+        val old = rows.last()
+        rows[rows.lastIndex] = candle(rows.size)
+        history.refreshTail()
+        assertEquals(old, captured[rows.lastIndex])
+        assertFailsWith<CancellationException> { input.bars() }
+        assertEquals(rows.last(), StudySnapshot(history).bars()[rows.lastIndex])
+    }
+
+    @Test fun refreshDuringCaptureCannotPublishAMixedSnapshot() = runTest {
+        val rows = MutableList(5_000, ::candle)
+        val history = PriceHistory(rows)
+        val snapshot = StudySnapshot(history)
+        val pending = async { snapshot.bars() }
+        yield()
+        rows.subList(12, rows.size).clear()
+        history.refreshTail(12)
+        assertFailsWith<CancellationException> { pending.await() }
+        assertEquals(12, StudySnapshot(history).bars().size)
     }
 
     @Test fun outOfOrderTimeIsRejectedAtEveryIndexBoundary() {

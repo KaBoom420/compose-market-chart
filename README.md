@@ -17,7 +17,7 @@
 
 **Interactive financial charts for Compose Multiplatform.** Drop a live BTCUSDT chart into a screen, plug in an independent data source, or draw your own layers. Inspect a position from entry to exit and rewind it one bar at a time. The same Kotlin code runs on desktop, Android, iOS and the web.
 
-**[v0.1.1](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.1.1)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
+**[v0.3.0](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.3.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
 <p align="center">
   <img src="docs/assets/trades.png" width="100%" alt="A synthetic 15-minute chart with two EMAs, RSI, an open position and a closed position with a detailed inspection card">
@@ -47,10 +47,10 @@ Defaults are BTCUSDT perpetual futures, 15 minutes, up to 499 bars, a live WebSo
 
 ### Try it on your desktop
 
-Download the **[starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip)**, [check its digest](docs/testing.md#verify-a-download) and unpack it. Use JDK 21 and Python 3.9 or later. On Windows, substitute `gradlew.bat` for `./gradlew`.
+Download the **[starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.3.0/compose-market-chart-0.3.0-starter.zip)**, [check its digest](docs/testing.md#verify-a-download) and unpack it. Use JDK 21 and Python 3.9 or later. On Windows, substitute `gradlew.bat` for `./gradlew`.
 
 ```sh
-cd compose-market-chart-0.1.1
+cd compose-market-chart-0.3.0
 python3 tools/bootstrap.py
 ./gradlew -p examples run
 ```
@@ -71,10 +71,10 @@ Install the local Maven repositories as shown in the [dependency guide](docs/int
 
 ```kotlin
 // Local history, custom data, price plots, drawings and trade cards
-implementation("io.github.kaboom420:compose-market-chart:0.1.1")
+implementation("io.github.kaboom420:compose-market-chart:0.3.0")
 
 // Or the full component, with indicators and a public market feed
-implementation("io.github.kaboom420:compose-market-chart-binance:0.1.1")
+implementation("io.github.kaboom420:compose-market-chart-binance:0.3.0")
 ```
 
 These coordinates resolve from the release archives. Maven Central publication is pending. The core depends on a small study interface and Compose. You can use the entire chart without Binance or the calculations library.

@@ -18,6 +18,8 @@ import io.github.kaboom420.indicators.StudySpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import kotlin.coroutines.coroutineContext
@@ -218,10 +220,37 @@ internal class StudyBuffer(val runner: StudyRunner, val arrays: List<DoubleArray
     }
 }
 
-// Runs off the main thread, so it reads an immutable copy of the bars taken by the caller.
-// A live source keeps changing its last rows while the calculation is in progress.
+// Shared by every study for this revision. Capture mutable input on its owning dispatcher.
+// Never move a reference to a caller's mutable list or index to the calculation dispatcher.
+internal class StudySnapshot(private val history: PriceHistory) {
+    val version = history.revision
+    private val lock = Mutex()
+    private var ready: CandleSource? = null
+
+    private fun checkVersion() {
+        if (version != history.revision) throw CancellationException("Price series changed during capture")
+    }
+
+    suspend fun bars(): CandleSource = lock.withLock {
+        checkVersion()
+        val source = history.source
+        if (source is ImmutableCandleSource) return@withLock source
+        ready?.let { return@withLock it }
+        val copy = ArrayList<Candle>(history.size)
+        for (i in 0 until history.size) {
+            if (i > 0 && i % 2048 == 0) {
+                yield()
+                checkVersion()
+            }
+            copy.add(history[i])
+        }
+        checkVersion()
+        candleSource(copy).also { ready = it }
+    }
+}
+
 internal suspend fun calculateStudy(
-    bars: List<Candle>, history: PriceHistory, spec: StudySpec, params: Map<String, Double>, source: Source?, version: Long,
+    bars: CandleSource, spec: StudySpec, params: Map<String, Double>, source: Source?, version: Long,
 ): StudyBuffer {
     val n = bars.size
     val runner = spec.open(params, source ?: spec.source)
@@ -230,7 +259,6 @@ internal suspend fun calculateStudy(
     for (i in 0 until n) {
         if (i % 8192 == 0) {
             coroutineContext.ensureActive()
-            if (version != history.revision) throw CancellationException("Price series changed during calculation")
             yield()
         }
         storage.accept(i, bars[i], i < n - 1)
@@ -244,8 +272,10 @@ internal suspend fun calculateStudy(
 }
 
 @Composable
-private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy): Pair<StudyBuffer?, String?> {
-    val version = history.revision
+private fun StudyOutput(
+    history: PriceHistory, snapshot: StudySnapshot, spec: StudySpec, item: ChartStudy,
+): Pair<StudyBuffer?, String?> {
+    val version = snapshot.version
     var result by remember(history, spec, item.values, item.source) { mutableStateOf<StudyBuffer?>(null) }
     var error by remember(history, spec, item.values, item.source) { mutableStateOf<String?>(null) }
     LaunchedEffect(history, version, spec, item.values, item.source) {
@@ -253,8 +283,10 @@ private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy
             error = null
             val old = result
             if (old == null || !old.incremental(history)) {
-                val bars = List(history.size) { history[it] }
-                val calculated = withContext(Dispatchers.Default) { calculateStudy(bars, history, spec, item.values, item.source, version) }
+                val bars = snapshot.bars()
+                val calculated = withContext(Dispatchers.Default) {
+                    calculateStudy(bars, spec, item.values, item.source, version)
+                }
                 if (version == history.revision) result = calculated
             }
         } catch (e: CancellationException) {
@@ -272,7 +304,8 @@ private fun StudyOutput(history: PriceHistory, spec: StudySpec, item: ChartStudy
 /**
  * Compute all enabled studies without blocking the main composition on long histories.
  * A replacement of the most recent bar reuses the existing runner and the indexed outputs.
- * Each full calculation reads a copy of the bars taken on the composition thread.
+ * Full calculations read [ImmutableCandleSource] directly. For a live source they share
+ * a snapshot captured in chunks on its owning thread, once per revision when needed.
  */
 @Composable
 public fun rememberStudyLayers(history: PriceHistory, controls: ChartControls): StudyLayers {
@@ -281,6 +314,7 @@ public fun rememberStudyLayers(history: PriceHistory, controls: ChartControls): 
     val ribbons = mutableListOf<Ribbon>()
     val errors = mutableMapOf<String, String>()
     val pending = mutableSetOf<String>()
+    val snapshot = remember(history, history.revision) { StudySnapshot(history) }
     for ((number, item) in controls.studies.withIndex()) {
         if (!item.visible) continue
         val spec = controls.definition(item.id)
@@ -288,7 +322,7 @@ public fun rememberStudyLayers(history: PriceHistory, controls: ChartControls): 
             errors[item.key] = "Install KMP Market Indicators for ${item.id}"
             continue
         }
-        val (output, error) = key(item.key) { StudyOutput(history, spec, item) }
+        val (output, error) = key(item.key) { StudyOutput(history, snapshot, spec, item) }
         if (error != null) errors[item.key] = error
         else if (output == null) pending.add(item.key)
         if (output == null) continue
