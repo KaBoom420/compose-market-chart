@@ -1,0 +1,108 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kaboom420:compose-market-chart-binance>
+abstract fun interface io.github.kaboom420.chart.binance/MarketFeed { // io.github.kaboom420.chart.binance/MarketFeed|null[0]
+    abstract fun observe(io.github.kaboom420.chart.binance/MarketRequest): kotlinx.coroutines.flow/Flow<io.github.kaboom420.chart.binance/QuoteUpdate> // io.github.kaboom420.chart.binance/MarketFeed.observe|observe(io.github.kaboom420.chart.binance.MarketRequest){}[0]
+}
+
+sealed interface io.github.kaboom420.chart.binance/QuoteUpdate { // io.github.kaboom420.chart.binance/QuoteUpdate|null[0]
+    final class Retrying : io.github.kaboom420.chart.binance/QuoteUpdate { // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying|null[0]
+        constructor <init>(kotlin/Int, kotlin/String) // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.<init>|<init>(kotlin.Int;kotlin.String){}[0]
+
+        final val reason // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.reason.<get-reason>|<get-reason>(){}[0]
+        final val seconds // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.seconds|{}seconds[0]
+            final fun <get-seconds>(): kotlin/Int // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.seconds.<get-seconds>|<get-seconds>(){}[0]
+
+        final fun component1(): kotlin/Int // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.component1|component1(){}[0]
+        final fun component2(): kotlin/String // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.component2|component2(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin/String = ...): io.github.kaboom420.chart.binance/QuoteUpdate.Retrying // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.copy|copy(kotlin.Int;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.chart.binance/QuoteUpdate.Retrying.toString|toString(){}[0]
+    }
+
+    final class Snapshot : io.github.kaboom420.chart.binance/QuoteUpdate { // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot|null[0]
+        constructor <init>(kotlin.collections/List<io.github.kaboom420.chart/Candle>) // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.<init>|<init>(kotlin.collections.List<io.github.kaboom420.chart.Candle>){}[0]
+
+        final val bars // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.bars|{}bars[0]
+            final fun <get-bars>(): kotlin.collections/List<io.github.kaboom420.chart/Candle> // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.bars.<get-bars>|<get-bars>(){}[0]
+
+        final fun component1(): kotlin.collections/List<io.github.kaboom420.chart/Candle> // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.component1|component1(){}[0]
+        final fun copy(kotlin.collections/List<io.github.kaboom420.chart/Candle> = ...): io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.copy|copy(kotlin.collections.List<io.github.kaboom420.chart.Candle>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.chart.binance/QuoteUpdate.Snapshot.toString|toString(){}[0]
+    }
+
+    final class Tick : io.github.kaboom420.chart.binance/QuoteUpdate { // io.github.kaboom420.chart.binance/QuoteUpdate.Tick|null[0]
+        constructor <init>(io.github.kaboom420.chart/Candle, kotlin/Boolean) // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.<init>|<init>(io.github.kaboom420.chart.Candle;kotlin.Boolean){}[0]
+
+        final val bar // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.bar|{}bar[0]
+            final fun <get-bar>(): io.github.kaboom420.chart/Candle // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.bar.<get-bar>|<get-bar>(){}[0]
+        final val closed // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.closed|{}closed[0]
+            final fun <get-closed>(): kotlin/Boolean // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.closed.<get-closed>|<get-closed>(){}[0]
+
+        final fun component1(): io.github.kaboom420.chart/Candle // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.component1|component1(){}[0]
+        final fun component2(): kotlin/Boolean // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.component2|component2(){}[0]
+        final fun copy(io.github.kaboom420.chart/Candle = ..., kotlin/Boolean = ...): io.github.kaboom420.chart.binance/QuoteUpdate.Tick // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.copy|copy(io.github.kaboom420.chart.Candle;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.kaboom420.chart.binance/QuoteUpdate.Tick.toString|toString(){}[0]
+    }
+}
+
+final class io.github.kaboom420.chart.binance/BinancePublicFeed : io.github.kaboom420.chart.binance/MarketFeed { // io.github.kaboom420.chart.binance/BinancePublicFeed|null[0]
+    constructor <init>(kotlin/Long = ...) // io.github.kaboom420.chart.binance/BinancePublicFeed.<init>|<init>(kotlin.Long){}[0]
+
+    final fun observe(io.github.kaboom420.chart.binance/MarketRequest): kotlinx.coroutines.flow/Flow<io.github.kaboom420.chart.binance/QuoteUpdate> // io.github.kaboom420.chart.binance/BinancePublicFeed.observe|observe(io.github.kaboom420.chart.binance.MarketRequest){}[0]
+}
+
+final class io.github.kaboom420.chart.binance/LiveHistory { // io.github.kaboom420.chart.binance/LiveHistory|null[0]
+    constructor <init>(kotlin/Int = ...) // io.github.kaboom420.chart.binance/LiveHistory.<init>|<init>(kotlin.Int){}[0]
+
+    final var history // io.github.kaboom420.chart.binance/LiveHistory.history|{}history[0]
+        final fun <get-history>(): io.github.kaboom420.chart/PriceHistory // io.github.kaboom420.chart.binance/LiveHistory.history.<get-history>|<get-history>(){}[0]
+
+    final fun accept(io.github.kaboom420.chart.binance/QuoteUpdate): io.github.kaboom420.chart/PriceHistory // io.github.kaboom420.chart.binance/LiveHistory.accept|accept(io.github.kaboom420.chart.binance.QuoteUpdate){}[0]
+}
+
+final class io.github.kaboom420.chart.binance/MarketRequest { // io.github.kaboom420.chart.binance/MarketRequest|null[0]
+    constructor <init>(kotlin/String = ..., io.github.kaboom420.binance/Interval = ..., kotlin/Int = ...) // io.github.kaboom420.chart.binance/MarketRequest.<init>|<init>(kotlin.String;io.github.kaboom420.binance.Interval;kotlin.Int){}[0]
+
+    final val interval // io.github.kaboom420.chart.binance/MarketRequest.interval|{}interval[0]
+        final fun <get-interval>(): io.github.kaboom420.binance/Interval // io.github.kaboom420.chart.binance/MarketRequest.interval.<get-interval>|<get-interval>(){}[0]
+    final val limit // io.github.kaboom420.chart.binance/MarketRequest.limit|{}limit[0]
+        final fun <get-limit>(): kotlin/Int // io.github.kaboom420.chart.binance/MarketRequest.limit.<get-limit>|<get-limit>(){}[0]
+    final val symbol // io.github.kaboom420.chart.binance/MarketRequest.symbol|{}symbol[0]
+        final fun <get-symbol>(): kotlin/String // io.github.kaboom420.chart.binance/MarketRequest.symbol.<get-symbol>|<get-symbol>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.kaboom420.chart.binance/MarketRequest.component1|component1(){}[0]
+    final fun component2(): io.github.kaboom420.binance/Interval // io.github.kaboom420.chart.binance/MarketRequest.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.kaboom420.chart.binance/MarketRequest.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., io.github.kaboom420.binance/Interval = ..., kotlin/Int = ...): io.github.kaboom420.chart.binance/MarketRequest // io.github.kaboom420.chart.binance/MarketRequest.copy|copy(kotlin.String;io.github.kaboom420.binance.Interval;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kaboom420.chart.binance/MarketRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kaboom420.chart.binance/MarketRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kaboom420.chart.binance/MarketRequest.toString|toString(){}[0]
+}
+
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop|#static{}io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop[0]
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_LiveHistory$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_LiveHistory$stableprop|#static{}io_github_kaboom420_chart_binance_LiveHistory$stableprop[0]
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_MarketRequest$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_MarketRequest$stableprop|#static{}io_github_kaboom420_chart_binance_MarketRequest$stableprop[0]
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop|#static{}io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop[0]
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop|#static{}io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop[0]
+final val io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop|#static{}io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop[0]
+
+final fun (io.github.kaboom420.binance/Candle).io.github.kaboom420.chart.binance/toChartCandle(): io.github.kaboom420.chart/Candle // io.github.kaboom420.chart.binance/toChartCandle|toChartCandle@io.github.kaboom420.binance.Candle(){}[0]
+final fun io.github.kaboom420.chart.binance/BinanceChart(androidx.compose.ui/Modifier?, kotlin/String?, io.github.kaboom420.binance/Interval?, io.github.kaboom420.chart.binance/MarketFeed?, kotlin/Int, kotlin/Boolean, kotlin/Boolean, io.github.kaboom420.chart/ChartControls?, io.github.kaboom420.chart/ChartState?, kotlin.collections/List<io.github.kaboom420.chart/Plot>?, kotlin.collections/List<io.github.kaboom420.chart/Pane>?, kotlin.collections/List<io.github.kaboom420.chart/Trade>?, kotlin.collections/List<io.github.kaboom420.chart/ChartLayer>?, kotlin/Function1<io.github.kaboom420.chart/PriceHistory, kotlin/Unit>?, kotlin/Function2<io.github.kaboom420.chart/Trade, kotlin/Double, kotlin/Unit>?, kotlin.collections/List<io.github.kaboom420.chart/Guide>?, kotlin.collections/List<io.github.kaboom420.chart/Ribbon>?, io.github.kaboom420.chart/TradeBook?, kotlin/Function1<io.github.kaboom420.chart/Trade, kotlin.collections/List<io.github.kaboom420.chart/TradeTab>>?, kotlin/Function3<io.github.kaboom420.chart/TradeCard, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function1<io.github.kaboom420.chart/Trade, kotlin/Unit>?, kotlin/Function1<kotlin/Int, kotlin/Unit>?, kotlin/Function1<kotlin/Int?, kotlin/Unit>?, kotlin/Function3<io.github.kaboom420.chart/Trade, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int) // io.github.kaboom420.chart.binance/BinanceChart|BinanceChart(androidx.compose.ui.Modifier?;kotlin.String?;io.github.kaboom420.binance.Interval?;io.github.kaboom420.chart.binance.MarketFeed?;kotlin.Int;kotlin.Boolean;kotlin.Boolean;io.github.kaboom420.chart.ChartControls?;io.github.kaboom420.chart.ChartState?;kotlin.collections.List<io.github.kaboom420.chart.Plot>?;kotlin.collections.List<io.github.kaboom420.chart.Pane>?;kotlin.collections.List<io.github.kaboom420.chart.Trade>?;kotlin.collections.List<io.github.kaboom420.chart.ChartLayer>?;kotlin.Function1<io.github.kaboom420.chart.PriceHistory,kotlin.Unit>?;kotlin.Function2<io.github.kaboom420.chart.Trade,kotlin.Double,kotlin.Unit>?;kotlin.collections.List<io.github.kaboom420.chart.Guide>?;kotlin.collections.List<io.github.kaboom420.chart.Ribbon>?;io.github.kaboom420.chart.TradeBook?;kotlin.Function1<io.github.kaboom420.chart.Trade,kotlin.collections.List<io.github.kaboom420.chart.TradeTab>>?;kotlin.Function3<io.github.kaboom420.chart.TradeCard,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function1<io.github.kaboom420.chart.Trade,kotlin.Unit>?;kotlin.Function1<kotlin.Int,kotlin.Unit>?;kotlin.Function1<kotlin.Int?,kotlin.Unit>?;kotlin.Function3<io.github.kaboom420.chart.Trade,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop_getter|io_github_kaboom420_chart_binance_BinancePublicFeed$stableprop_getter(){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_LiveHistory$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_LiveHistory$stableprop_getter|io_github_kaboom420_chart_binance_LiveHistory$stableprop_getter(){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_MarketRequest$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_MarketRequest$stableprop_getter|io_github_kaboom420_chart_binance_MarketRequest$stableprop_getter(){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop_getter|io_github_kaboom420_chart_binance_QuoteUpdate_Retrying$stableprop_getter(){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop_getter|io_github_kaboom420_chart_binance_QuoteUpdate_Snapshot$stableprop_getter(){}[0]
+final fun io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop_getter(): kotlin/Int // io.github.kaboom420.chart.binance/io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop_getter|io_github_kaboom420_chart_binance_QuoteUpdate_Tick$stableprop_getter(){}[0]

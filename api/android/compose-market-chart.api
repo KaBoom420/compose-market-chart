@@ -1,0 +1,987 @@
+public final class io/github/kaboom420/chart/Anchor {
+	public static final field $stable I
+	public fun <init> (ID)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun copy (ID)Lio/github/kaboom420/chart/Anchor;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Anchor;IDILjava/lang/Object;)Lio/github/kaboom420/chart/Anchor;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()I
+	public final fun getPrice ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/BarReplay {
+	public static final field $stable I
+	public fun <init> (IIJ)V
+	public synthetic fun <init> (IIJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getIntervalMillis ()J
+	public final fun getPlaying ()Z
+	public final fun getRevealed ()I
+	public final fun getSize ()I
+	public final fun play (Z)V
+	public static synthetic fun play$default (Lio/github/kaboom420/chart/BarReplay;ZILjava/lang/Object;)V
+	public final fun seek (I)V
+	public final fun speed (J)V
+	public final fun step (I)V
+	public static synthetic fun step$default (Lio/github/kaboom420/chart/BarReplay;IILjava/lang/Object;)V
+	public final fun tick ()V
+}
+
+public final class io/github/kaboom420/chart/Candle {
+	public static final field $stable I
+	public fun <init> (JDDDDDLjava/lang/Double;Ljava/lang/Double;)V
+	public synthetic fun <init> (JDDDDDLjava/lang/Double;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Ljava/lang/Double;
+	public final fun copy (JDDDDDLjava/lang/Double;Ljava/lang/Double;)Lio/github/kaboom420/chart/Candle;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Candle;JDDDDDLjava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lio/github/kaboom420/chart/Candle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuyVolume ()Ljava/lang/Double;
+	public final fun getClose ()D
+	public final fun getHigh ()D
+	public final fun getLow ()D
+	public final fun getOpen ()D
+	public final fun getTime ()J
+	public final fun getTurnover ()Ljava/lang/Double;
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/kaboom420/chart/CandleSource {
+	public abstract fun get (I)Lio/github/kaboom420/chart/Candle;
+	public abstract fun getSize ()I
+}
+
+public final class io/github/kaboom420/chart/CashFlow {
+	public static final field $stable I
+	public fun <init> (ID)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun copy (ID)Lio/github/kaboom420/chart/CashFlow;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/CashFlow;IDILjava/lang/Object;)Lio/github/kaboom420/chart/CashFlow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()I
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ChartColors {
+	public static final field $stable I
+	public static final field Companion Lio/github/kaboom420/chart/ChartColors$Companion;
+	public fun <init> ()V
+	public synthetic fun <init> (JJJJJJJJJJJJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component10-0d7_KjU ()J
+	public final fun component11-0d7_KjU ()J
+	public final fun component12-0d7_KjU ()J
+	public final fun component13-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-daRQuJA (JJJJJJJJJJJJJ)Lio/github/kaboom420/chart/ChartColors;
+	public static synthetic fun copy-daRQuJA$default (Lio/github/kaboom420/chart/ChartColors;JJJJJJJJJJJJJILjava/lang/Object;)Lio/github/kaboom420/chart/ChartColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getBorder-0d7_KjU ()J
+	public final fun getCursor-0d7_KjU ()J
+	public final fun getDown-0d7_KjU ()J
+	public final fun getGrid-0d7_KjU ()J
+	public final fun getLine-0d7_KjU ()J
+	public final fun getMuted-0d7_KjU ()J
+	public final fun getOnAccent-0d7_KjU ()J
+	public final fun getPanel-0d7_KjU ()J
+	public final fun getSelection-0d7_KjU ()J
+	public final fun getSurface-0d7_KjU ()J
+	public final fun getText-0d7_KjU ()J
+	public final fun getUp-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ChartColors$Companion {
+	public final fun getDark ()Lio/github/kaboom420/chart/ChartColors;
+	public final fun getLight ()Lio/github/kaboom420/chart/ChartColors;
+}
+
+public final class io/github/kaboom420/chart/ChartControls {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lio/github/kaboom420/indicators/StudyLibrary;Lio/github/kaboom420/chart/ChartOptions;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/kaboom420/indicators/StudyLibrary;Lio/github/kaboom420/chart/ChartOptions;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun add (Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;)Lio/github/kaboom420/chart/ChartStudy;
+	public static synthetic fun add$default (Lio/github/kaboom420/chart/ChartControls;Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ILjava/lang/Object;)Lio/github/kaboom420/chart/ChartStudy;
+	public final fun definition (Ljava/lang/String;)Lio/github/kaboom420/indicators/StudySpec;
+	public final fun edit (Ljava/lang/String;)V
+	public static synthetic fun edit$default (Lio/github/kaboom420/chart/ChartControls;Ljava/lang/String;ILjava/lang/Object;)V
+	public final fun getEditing ()Ljava/lang/String;
+	public final fun getLibrary ()Lio/github/kaboom420/indicators/StudyLibrary;
+	public final fun getMenu ()Lio/github/kaboom420/chart/ChartMenu;
+	public final fun getOptions ()Lio/github/kaboom420/chart/ChartOptions;
+	public final fun getStudies ()Ljava/util/List;
+	public final fun move (Ljava/lang/String;I)V
+	public final fun put (Lio/github/kaboom420/chart/ChartStudy;)V
+	public final fun remove (Ljava/lang/String;)V
+	public final fun setMenu (Lio/github/kaboom420/chart/ChartMenu;)V
+	public final fun setOptions (Lio/github/kaboom420/chart/ChartOptions;)V
+	public final fun toggle (Ljava/lang/String;)V
+}
+
+public final class io/github/kaboom420/chart/ChartControlsKt {
+	public static final fun rememberChartControls (Lio/github/kaboom420/chart/ChartOptions;Ljava/util/List;Lio/github/kaboom420/indicators/StudyLibrary;Landroidx/compose/runtime/Composer;II)Lio/github/kaboom420/chart/ChartControls;
+	public static final fun rememberStudyLayers (Lio/github/kaboom420/chart/PriceHistory;Lio/github/kaboom420/chart/ChartControls;Landroidx/compose/runtime/Composer;I)Lio/github/kaboom420/chart/StudyLayers;
+}
+
+public final class io/github/kaboom420/chart/ChartDrawScope : androidx/compose/ui/graphics/drawscope/DrawScope {
+	public static final field $stable I
+	public final fun candleAt (I)Lio/github/kaboom420/chart/Candle;
+	public fun drawArc-illE91I (Landroidx/compose/ui/graphics/Brush;FFZJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawArc-yD3GUKo (JFFZJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawCircle-V9BoPsw (Landroidx/compose/ui/graphics/Brush;FJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawCircle-VaOC9Bg (JFJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public synthetic fun drawImage-9jGpkUE (Landroidx/compose/ui/graphics/ImageBitmap;JJJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawImage-AZ2fEMs (Landroidx/compose/ui/graphics/ImageBitmap;JJJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;II)V
+	public fun drawImage-gbVJVH8 (Landroidx/compose/ui/graphics/ImageBitmap;JFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawLine-1RTmtNc (Landroidx/compose/ui/graphics/Brush;JJFILandroidx/compose/ui/graphics/PathEffect;FLandroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawLine-NGM6Ib0 (JJJFILandroidx/compose/ui/graphics/PathEffect;FLandroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawOval-AsUm42w (Landroidx/compose/ui/graphics/Brush;JJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawOval-n-J9OG0 (JJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawPath-GBMwjPU (Landroidx/compose/ui/graphics/Path;Landroidx/compose/ui/graphics/Brush;FLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawPath-LG529CI (Landroidx/compose/ui/graphics/Path;JFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawPoints-F8ZwMP8 (Ljava/util/List;IJFILandroidx/compose/ui/graphics/PathEffect;FLandroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawPoints-Gsft0Ws (Ljava/util/List;ILandroidx/compose/ui/graphics/Brush;FILandroidx/compose/ui/graphics/PathEffect;FLandroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawRect-AsUm42w (Landroidx/compose/ui/graphics/Brush;JJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawRect-n-J9OG0 (JJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawRoundRect-ZuiqVtQ (Landroidx/compose/ui/graphics/Brush;JJJFLandroidx/compose/ui/graphics/drawscope/DrawStyle;Landroidx/compose/ui/graphics/ColorFilter;I)V
+	public fun drawRoundRect-u-Aw5IA (JJJJLandroidx/compose/ui/graphics/drawscope/DrawStyle;FLandroidx/compose/ui/graphics/ColorFilter;I)V
+	public final fun forEachTile (Lkotlin/jvm/functions/Function3;)V
+	public final fun getBottom ()F
+	public fun getCenter-F1C5BW0 ()J
+	public final fun getCursor ()Ljava/lang/Integer;
+	public fun getDensity ()F
+	public fun getDrawContext ()Landroidx/compose/ui/graphics/drawscope/DrawContext;
+	public fun getFontScale ()F
+	public fun getLayoutDirection ()Landroidx/compose/ui/unit/LayoutDirection;
+	public final fun getOptions ()Lio/github/kaboom420/chart/ChartOptions;
+	public final fun getPane ()Ljava/lang/Integer;
+	public final fun getPointer-_m7T9-E ()Landroidx/compose/ui/geometry/Offset;
+	public fun getSize-NH-jbRc ()J
+	public final fun getTop ()F
+	public final fun getViewport ()Lio/github/kaboom420/chart/Viewport;
+	public final fun label-vAlmsEc (Ljava/lang/String;JJFLandroidx/compose/ui/graphics/Color;ZF)F
+	public static synthetic fun label-vAlmsEc$default (Lio/github/kaboom420/chart/ChartDrawScope;Ljava/lang/String;JJFLandroidx/compose/ui/graphics/Color;ZFILjava/lang/Object;)F
+	public final fun point-dBAh8RU (ID)J
+	public fun record-JVtK1S4 (Landroidx/compose/ui/graphics/layer/GraphicsLayer;JLkotlin/jvm/functions/Function1;)V
+	public fun roundToPx--R2X_6o (J)I
+	public fun roundToPx-0680j_4 (F)I
+	public fun toDp-GaN1DYA (J)F
+	public fun toDp-u2uoSUM (F)F
+	public fun toDp-u2uoSUM (I)F
+	public fun toDpSize-k-rfVVM (J)J
+	public fun toPx--R2X_6o (J)F
+	public fun toPx-0680j_4 (F)F
+	public fun toRect (Landroidx/compose/ui/unit/DpRect;)Landroidx/compose/ui/geometry/Rect;
+	public fun toSize-XkaWNTQ (J)J
+	public fun toSp-0xMU5do (F)J
+	public fun toSp-kPz2Gy4 (F)J
+	public fun toSp-kPz2Gy4 (I)J
+	public final fun valueAt (F)D
+	public final fun x (I)F
+	public final fun y (D)F
+}
+
+public final class io/github/kaboom420/chart/ChartLayer {
+	public static final field $stable I
+	public fun <init> (Lio/github/kaboom420/chart/Stage;ZLjava/lang/Integer;ZLkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lio/github/kaboom420/chart/Stage;ZLjava/lang/Integer;ZLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getClip ()Z
+	public final fun getDraw ()Lkotlin/jvm/functions/Function1;
+	public final fun getPane ()Ljava/lang/Integer;
+	public final fun getReplace ()Z
+	public final fun getStage ()Lio/github/kaboom420/chart/Stage;
+}
+
+public final class io/github/kaboom420/chart/ChartMenu : java/lang/Enum {
+	public static final field APPEARANCE Lio/github/kaboom420/chart/ChartMenu;
+	public static final field CATALOGUE Lio/github/kaboom420/chart/ChartMenu;
+	public static final field DRAWINGS Lio/github/kaboom420/chart/ChartMenu;
+	public static final field STUDIES Lio/github/kaboom420/chart/ChartMenu;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/ChartMenu;
+	public static fun values ()[Lio/github/kaboom420/chart/ChartMenu;
+}
+
+public final class io/github/kaboom420/chart/ChartOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (Lio/github/kaboom420/chart/ChartType;Lio/github/kaboom420/chart/PriceScale;Lio/github/kaboom420/chart/ChartColors;IFFLandroidx/compose/ui/text/font/FontFamily;ZZZZZZZZZFZZZZZDFLjava/lang/Double;Lkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/kaboom420/chart/ChartType;Lio/github/kaboom420/chart/PriceScale;Lio/github/kaboom420/chart/ChartColors;IFFLandroidx/compose/ui/text/font/FontFamily;ZZZZZZZZZFZZZZZDFLjava/lang/Double;Lkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/kaboom420/chart/ChartType;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()Z
+	public final fun component17 ()F
+	public final fun component18 ()Z
+	public final fun component19 ()Z
+	public final fun component2 ()Lio/github/kaboom420/chart/PriceScale;
+	public final fun component20 ()Z
+	public final fun component21 ()Z
+	public final fun component22 ()Z
+	public final fun component23 ()D
+	public final fun component24 ()F
+	public final fun component25 ()Ljava/lang/Double;
+	public final fun component26 ()Lkotlin/ranges/ClosedFloatingPointRange;
+	public final fun component27 ()I
+	public final fun component28 ()Ljava/lang/String;
+	public final fun component29 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/kaboom420/chart/ChartColors;
+	public final fun component30 ()Lkotlin/jvm/functions/Function2;
+	public final fun component4 ()I
+	public final fun component5-D9Ej5fM ()F
+	public final fun component6-D9Ej5fM ()F
+	public final fun component7 ()Landroidx/compose/ui/text/font/FontFamily;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy-ePix4fg (Lio/github/kaboom420/chart/ChartType;Lio/github/kaboom420/chart/PriceScale;Lio/github/kaboom420/chart/ChartColors;IFFLandroidx/compose/ui/text/font/FontFamily;ZZZZZZZZZFZZZZZDFLjava/lang/Double;Lkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lio/github/kaboom420/chart/ChartOptions;
+	public static synthetic fun copy-ePix4fg$default (Lio/github/kaboom420/chart/ChartOptions;Lio/github/kaboom420/chart/ChartType;Lio/github/kaboom420/chart/PriceScale;Lio/github/kaboom420/chart/ChartColors;IFFLandroidx/compose/ui/text/font/FontFamily;ZZZZZZZZZFZZZZZDFLjava/lang/Double;Lkotlin/ranges/ClosedFloatingPointRange;ILjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/kaboom420/chart/ChartOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBodyFraction ()F
+	public final fun getBorders ()Z
+	public final fun getColors ()Lio/github/kaboom420/chart/ChartColors;
+	public final fun getCrosshair ()Z
+	public final fun getDecimals ()I
+	public final fun getFitTrades ()Z
+	public final fun getGridX ()Z
+	public final fun getGridY ()Z
+	public final fun getInverted ()Z
+	public final fun getLastPrice ()Z
+	public final fun getLegend ()Z
+	public final fun getPaneFraction ()F
+	public final fun getPriceFont ()Landroidx/compose/ui/text/font/FontFamily;
+	public final fun getPriceRange ()Lkotlin/ranges/ClosedFloatingPointRange;
+	public final fun getPriceWidth-D9Ej5fM ()F
+	public final fun getQuote ()Ljava/lang/String;
+	public final fun getReference ()Ljava/lang/Double;
+	public final fun getRightPadding ()D
+	public final fun getScale ()Lio/github/kaboom420/chart/PriceScale;
+	public final fun getShowDrawings ()Z
+	public final fun getShowOhlc ()Z
+	public final fun getShowTrades ()Z
+	public final fun getSymbol ()Ljava/lang/String;
+	public final fun getTimeHeight-D9Ej5fM ()F
+	public final fun getTimeLabel ()Lkotlin/jvm/functions/Function2;
+	public final fun getTradeLabels ()Z
+	public final fun getType ()Lio/github/kaboom420/chart/ChartType;
+	public final fun getUtcOffsetMinutes ()I
+	public final fun getVolume ()Z
+	public final fun getWicks ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ChartState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (DLjava/util/List;)V
+	public synthetic fun <init> (DLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun add (Lio/github/kaboom420/chart/Drawing;)V
+	public final fun adjustPrice (DD)V
+	public static synthetic fun adjustPrice$default (Lio/github/kaboom420/chart/ChartState;DDILjava/lang/Object;)V
+	public final fun dismiss ()V
+	public final fun edit (ILio/github/kaboom420/chart/Drawing;)V
+	public final fun fit (I)V
+	public final fun focus (ID)V
+	public static synthetic fun focus$default (Lio/github/kaboom420/chart/ChartState;IDILjava/lang/Object;)V
+	public final fun follow ()V
+	public final fun getBars ()D
+	public final fun getCanRedo ()Z
+	public final fun getCanUndo ()Z
+	public final fun getCursorBar ()Ljava/lang/Integer;
+	public final fun getDrawingColor-0d7_KjU ()J
+	public final fun getDrawings ()Ljava/util/List;
+	public final fun getFollowing ()Z
+	public final fun getInitialBars ()D
+	public final fun getLeft ()Ljava/lang/Double;
+	public final fun getLinkedBar ()Ljava/lang/Integer;
+	public final fun getMagnet ()Z
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getPinnedTrade ()Ljava/lang/String;
+	public final fun getPriceOffset ()D
+	public final fun getPriceZoom ()D
+	public final fun getSelectedDrawing ()Ljava/lang/Integer;
+	public final fun getStayInTool ()Z
+	public final fun getTool ()Lio/github/kaboom420/chart/Tool;
+	public final fun pin (Ljava/lang/String;)V
+	public final fun rebase (Lio/github/kaboom420/chart/PriceHistory;Lio/github/kaboom420/chart/PriceHistory;)V
+	public final fun redo ()V
+	public final fun remove (I)V
+	public final fun replaceDrawings (Ljava/util/List;)V
+	public final fun reset ()V
+	public final fun resetPrice ()V
+	public final fun setDrawingColor-8_81llA (J)V
+	public final fun setLinkedBar (Ljava/lang/Integer;)V
+	public final fun setMagnet (Z)V
+	public final fun setNote (Ljava/lang/String;)V
+	public final fun setStayInTool (Z)V
+	public final fun setTool (Lio/github/kaboom420/chart/Tool;)V
+	public final fun show (DD)V
+	public final fun undo ()V
+	public final fun viewport (IFD)Lio/github/kaboom420/chart/Viewport;
+	public static synthetic fun viewport$default (Lio/github/kaboom420/chart/ChartState;IFDILjava/lang/Object;)Lio/github/kaboom420/chart/Viewport;
+}
+
+public final class io/github/kaboom420/chart/ChartStateKt {
+	public static final fun rememberChartState (DLandroidx/compose/runtime/Composer;II)Lio/github/kaboom420/chart/ChartState;
+}
+
+public final class io/github/kaboom420/chart/ChartStudy {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ZLjava/lang/Boolean;Ljava/util/List;FLio/github/kaboom420/chart/PlotType;Ljava/util/Set;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ZLjava/lang/Boolean;Ljava/util/List;FLio/github/kaboom420/chart/PlotType;Ljava/util/Set;Ljava/util/List;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/Set;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Lio/github/kaboom420/indicators/Source;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8-D9Ej5fM ()F
+	public final fun component9 ()Lio/github/kaboom420/chart/PlotType;
+	public final fun copy-gMrHQkA (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ZLjava/lang/Boolean;Ljava/util/List;FLio/github/kaboom420/chart/PlotType;Ljava/util/Set;Ljava/util/List;Z)Lio/github/kaboom420/chart/ChartStudy;
+	public static synthetic fun copy-gMrHQkA$default (Lio/github/kaboom420/chart/ChartStudy;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lio/github/kaboom420/indicators/Source;ZLjava/lang/Boolean;Ljava/util/List;FLio/github/kaboom420/chart/PlotType;Ljava/util/Set;Ljava/util/List;ZILjava/lang/Object;)Lio/github/kaboom420/chart/ChartStudy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColors ()Ljava/util/List;
+	public final fun getFill ()Z
+	public final fun getHiddenOutputs ()Ljava/util/Set;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLevels ()Ljava/util/List;
+	public final fun getOverlay ()Ljava/lang/Boolean;
+	public final fun getSource ()Lio/github/kaboom420/indicators/Source;
+	public final fun getStyle ()Lio/github/kaboom420/chart/PlotType;
+	public final fun getValues ()Ljava/util/Map;
+	public final fun getVisible ()Z
+	public final fun getWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ChartType : java/lang/Enum {
+	public static final field AREA Lio/github/kaboom420/chart/ChartType;
+	public static final field BASELINE Lio/github/kaboom420/chart/ChartType;
+	public static final field CANDLES Lio/github/kaboom420/chart/ChartType;
+	public static final field COLUMNS Lio/github/kaboom420/chart/ChartType;
+	public static final field HEIKIN_ASHI Lio/github/kaboom420/chart/ChartType;
+	public static final field HIGH_LOW Lio/github/kaboom420/chart/ChartType;
+	public static final field HLC Lio/github/kaboom420/chart/ChartType;
+	public static final field HLC_AREA Lio/github/kaboom420/chart/ChartType;
+	public static final field HOLLOW Lio/github/kaboom420/chart/ChartType;
+	public static final field LINE Lio/github/kaboom420/chart/ChartType;
+	public static final field LINE_POINTS Lio/github/kaboom420/chart/ChartType;
+	public static final field OHLC Lio/github/kaboom420/chart/ChartType;
+	public static final field STEP Lio/github/kaboom420/chart/ChartType;
+	public static final field VOLUME_CANDLES Lio/github/kaboom420/chart/ChartType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/ChartType;
+	public static fun values ()[Lio/github/kaboom420/chart/ChartType;
+}
+
+public final class io/github/kaboom420/chart/ComparisonKt {
+	public static final fun alignTo (Ljava/lang/Iterable;IJLkotlin/jvm/functions/Function1;)Lio/github/kaboom420/chart/Samples;
+	public static synthetic fun alignTo$default (Ljava/lang/Iterable;IJLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/kaboom420/chart/Samples;
+	public static final fun rebased (Lio/github/kaboom420/chart/Samples;ID)Lio/github/kaboom420/chart/Samples;
+	public static synthetic fun rebased$default (Lio/github/kaboom420/chart/Samples;IDILjava/lang/Object;)Lio/github/kaboom420/chart/Samples;
+}
+
+public final class io/github/kaboom420/chart/Crossing : java/lang/Enum {
+	public static final field DOWN Lio/github/kaboom420/chart/Crossing;
+	public static final field UP Lio/github/kaboom420/chart/Crossing;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/Crossing;
+	public static fun values ()[Lio/github/kaboom420/chart/Crossing;
+}
+
+public final class io/github/kaboom420/chart/DiscoveryKt {
+	public static final fun installedStudies ()Lio/github/kaboom420/indicators/StudyLibrary;
+}
+
+public final class io/github/kaboom420/chart/Drawing {
+	public static final field $stable I
+	public synthetic fun <init> (Lio/github/kaboom420/chart/Tool;Lio/github/kaboom420/chart/Anchor;Lio/github/kaboom420/chart/Anchor;JLjava/lang/String;FZDIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/kaboom420/chart/Tool;Lio/github/kaboom420/chart/Anchor;Lio/github/kaboom420/chart/Anchor;JLjava/lang/String;FZDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/kaboom420/chart/Tool;
+	public final fun component2 ()Lio/github/kaboom420/chart/Anchor;
+	public final fun component3 ()Lio/github/kaboom420/chart/Anchor;
+	public final fun component4-0d7_KjU ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6-D9Ej5fM ()F
+	public final fun component7 ()Z
+	public final fun component8 ()D
+	public final fun component9 ()I
+	public final fun copy-cbhI11c (Lio/github/kaboom420/chart/Tool;Lio/github/kaboom420/chart/Anchor;Lio/github/kaboom420/chart/Anchor;JLjava/lang/String;FZDI)Lio/github/kaboom420/chart/Drawing;
+	public static synthetic fun copy-cbhI11c$default (Lio/github/kaboom420/chart/Drawing;Lio/github/kaboom420/chart/Tool;Lio/github/kaboom420/chart/Anchor;Lio/github/kaboom420/chart/Anchor;JLjava/lang/String;FZDIILjava/lang/Object;)Lio/github/kaboom420/chart/Drawing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableAt ()I
+	public final fun getChannelOffset ()D
+	public final fun getColor-0d7_KjU ()J
+	public final fun getEnd ()Lio/github/kaboom420/chart/Anchor;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLocked ()Z
+	public final fun getStart ()Lio/github/kaboom420/chart/Anchor;
+	public final fun getTool ()Lio/github/kaboom420/chart/Tool;
+	public final fun getWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Fill {
+	public static final field $stable I
+	public fun <init> (IDD)V
+	public synthetic fun <init> (IDDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (IDD)Lio/github/kaboom420/chart/Fill;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Fill;IDDILjava/lang/Object;)Lio/github/kaboom420/chart/Fill;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()I
+	public final fun getFee ()D
+	public final fun getPrice ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Guide {
+	public static final field $stable I
+	public synthetic fun <init> (DJLjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (DJLjava/lang/String;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2-0d7_KjU ()J
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun copy-RPmYEkk (DJLjava/lang/String;Z)Lio/github/kaboom420/chart/Guide;
+	public static synthetic fun copy-RPmYEkk$default (Lio/github/kaboom420/chart/Guide;DJLjava/lang/String;ZILjava/lang/Object;)Lio/github/kaboom420/chart/Guide;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getDashed ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/LevelAlert {
+	public static final field $stable I
+	public fun <init> (DLio/github/kaboom420/chart/Crossing;)V
+	public synthetic fun <init> (DLio/github/kaboom420/chart/Crossing;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDirection ()Lio/github/kaboom420/chart/Crossing;
+	public final fun getLevel ()D
+	public final fun guide (Ljava/lang/String;)Lio/github/kaboom420/chart/Guide;
+	public static synthetic fun guide$default (Lio/github/kaboom420/chart/LevelAlert;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kaboom420/chart/Guide;
+	public final fun observe (D)Lio/github/kaboom420/chart/Crossing;
+	public final fun reset ()V
+}
+
+public final class io/github/kaboom420/chart/MarketChartKt {
+	public static final fun MarketChart (Lio/github/kaboom420/chart/PriceHistory;Landroidx/compose/ui/Modifier;Lio/github/kaboom420/chart/ChartState;Lio/github/kaboom420/chart/ChartOptions;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/kaboom420/chart/TradeBook;Ljava/lang/Integer;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lio/github/kaboom420/chart/ChartControls;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class io/github/kaboom420/chart/Observation {
+	public static final field $stable I
+	public fun <init> (JD)V
+	public final fun component1 ()J
+	public final fun component2 ()D
+	public final fun copy (JD)Lio/github/kaboom420/chart/Observation;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Observation;JDILjava/lang/Object;)Lio/github/kaboom420/chart/Observation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableAt ()J
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Pane {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;FLkotlin/ranges/ClosedFloatingPointRange;IZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;FLkotlin/ranges/ClosedFloatingPointRange;IZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()F
+	public final fun component6 ()Lkotlin/ranges/ClosedFloatingPointRange;
+	public final fun component7 ()I
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;FLkotlin/ranges/ClosedFloatingPointRange;IZ)Lio/github/kaboom420/chart/Pane;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Pane;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;FLkotlin/ranges/ClosedFloatingPointRange;IZILjava/lang/Object;)Lio/github/kaboom420/chart/Pane;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDecimals ()I
+	public final fun getGuides ()Ljava/util/List;
+	public final fun getPlots ()Ljava/util/List;
+	public final fun getRange ()Lkotlin/ranges/ClosedFloatingPointRange;
+	public final fun getRibbons ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVisible ()Z
+	public final fun getWeight ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Plot {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/kaboom420/chart/Samples;JLio/github/kaboom420/chart/PlotType;FZJDZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/kaboom420/chart/Samples;JLio/github/kaboom420/chart/PlotType;FZJDZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component2 ()Lio/github/kaboom420/chart/Samples;
+	public final fun component3-0d7_KjU ()J
+	public final fun component4 ()Lio/github/kaboom420/chart/PlotType;
+	public final fun component5-D9Ej5fM ()F
+	public final fun component6 ()Z
+	public final fun component7-0d7_KjU ()J
+	public final fun component8 ()D
+	public final fun component9 ()Z
+	public final fun copy-_oyS0gA (Ljava/lang/String;Lio/github/kaboom420/chart/Samples;JLio/github/kaboom420/chart/PlotType;FZJDZZ)Lio/github/kaboom420/chart/Plot;
+	public static synthetic fun copy-_oyS0gA$default (Lio/github/kaboom420/chart/Plot;Ljava/lang/String;Lio/github/kaboom420/chart/Samples;JLio/github/kaboom420/chart/PlotType;FZJDZZILjava/lang/Object;)Lio/github/kaboom420/chart/Plot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseline ()D
+	public final fun getColor-0d7_KjU ()J
+	public final fun getDash ()Z
+	public final fun getIncludeInScale ()Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNegative-0d7_KjU ()J
+	public final fun getSamples ()Lio/github/kaboom420/chart/Samples;
+	public final fun getType ()Lio/github/kaboom420/chart/PlotType;
+	public final fun getVisible ()Z
+	public final fun getWidth-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/PlotType : java/lang/Enum {
+	public static final field AREA Lio/github/kaboom420/chart/PlotType;
+	public static final field CROSSES Lio/github/kaboom420/chart/PlotType;
+	public static final field DOTS Lio/github/kaboom420/chart/PlotType;
+	public static final field HISTOGRAM Lio/github/kaboom420/chart/PlotType;
+	public static final field LINE Lio/github/kaboom420/chart/PlotType;
+	public static final field STEP Lio/github/kaboom420/chart/PlotType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/PlotType;
+	public static fun values ()[Lio/github/kaboom420/chart/PlotType;
+}
+
+public final class io/github/kaboom420/chart/PriceHistory : io/github/kaboom420/chart/CandleSource {
+	public static final field $stable I
+	public fun <init> (Lio/github/kaboom420/chart/CandleSource;)V
+	public fun <init> (Ljava/util/List;)V
+	public final fun aggregate (II)Lio/github/kaboom420/chart/Candle;
+	public fun get (I)Lio/github/kaboom420/chart/Candle;
+	public final fun getRevision ()J
+	public fun getSize ()I
+	public final fun getSource ()Lio/github/kaboom420/chart/CandleSource;
+	public final fun getTickDirection ()I
+	public final fun heikinAshi (I)Lio/github/kaboom420/chart/Candle;
+	public final fun heikinAshi (II)Lio/github/kaboom420/chart/Candle;
+	public final fun lowerBound (JI)I
+	public static synthetic fun lowerBound$default (Lio/github/kaboom420/chart/PriceHistory;JIILjava/lang/Object;)I
+	public final fun refreshTail (I)V
+	public static synthetic fun refreshTail$default (Lio/github/kaboom420/chart/PriceHistory;IILjava/lang/Object;)V
+	public final fun visit (Lio/github/kaboom420/chart/Viewport;Lkotlin/jvm/functions/Function3;)V
+}
+
+public final class io/github/kaboom420/chart/PriceScale : java/lang/Enum {
+	public static final field INDEXED Lio/github/kaboom420/chart/PriceScale;
+	public static final field LINEAR Lio/github/kaboom420/chart/PriceScale;
+	public static final field LOGARITHMIC Lio/github/kaboom420/chart/PriceScale;
+	public static final field PERCENT Lio/github/kaboom420/chart/PriceScale;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/PriceScale;
+	public static fun values ()[Lio/github/kaboom420/chart/PriceScale;
+}
+
+public final class io/github/kaboom420/chart/PricesKt {
+	public static final fun candleSource (ILkotlin/jvm/functions/Function1;)Lio/github/kaboom420/chart/CandleSource;
+	public static final fun candleSource (Ljava/util/List;)Lio/github/kaboom420/chart/CandleSource;
+}
+
+public final class io/github/kaboom420/chart/Protection {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/Double;Ljava/lang/Double;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun copy (ILjava/lang/Double;Ljava/lang/Double;)Lio/github/kaboom420/chart/Protection;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Protection;ILjava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)Lio/github/kaboom420/chart/Protection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()I
+	public final fun getStop ()Ljava/lang/Double;
+	public final fun getTarget ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ReplayKt {
+	public static final fun ReplayBar (Lio/github/kaboom420/chart/BarReplay;Landroidx/compose/ui/Modifier;Lio/github/kaboom420/chart/ChartColors;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/kaboom420/chart/Ribbon {
+	public static final field $stable I
+	public synthetic fun <init> (Lio/github/kaboom420/chart/Samples;Lio/github/kaboom420/chart/Samples;JJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/github/kaboom420/chart/Samples;Lio/github/kaboom420/chart/Samples;JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/kaboom420/chart/Samples;
+	public final fun component2 ()Lio/github/kaboom420/chart/Samples;
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun copy-0YGnOg8 (Lio/github/kaboom420/chart/Samples;Lio/github/kaboom420/chart/Samples;JJ)Lio/github/kaboom420/chart/Ribbon;
+	public static synthetic fun copy-0YGnOg8$default (Lio/github/kaboom420/chart/Ribbon;Lio/github/kaboom420/chart/Samples;Lio/github/kaboom420/chart/Samples;JJILjava/lang/Object;)Lio/github/kaboom420/chart/Ribbon;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottom ()Lio/github/kaboom420/chart/Samples;
+	public final fun getColor-0d7_KjU ()J
+	public final fun getInverted-0d7_KjU ()J
+	public final fun getTop ()Lio/github/kaboom420/chart/Samples;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Samples {
+	public static final field $stable I
+	public fun <init> (ILkotlin/jvm/functions/Function1;)V
+	public fun <init> ([D)V
+	public final fun get (I)D
+	public final fun getRevision ()J
+	public final fun getSize ()I
+	public final fun range (Lio/github/kaboom420/chart/Viewport;)Lkotlin/ranges/ClosedFloatingPointRange;
+	public final fun refreshTail (II)V
+	public static synthetic fun refreshTail$default (Lio/github/kaboom420/chart/Samples;IIILjava/lang/Object;)V
+	public final fun visit (Lio/github/kaboom420/chart/Viewport;Lkotlin/jvm/functions/Function3;)V
+}
+
+public final class io/github/kaboom420/chart/Side : java/lang/Enum {
+	public static final field LONG Lio/github/kaboom420/chart/Side;
+	public static final field SHORT Lio/github/kaboom420/chart/Side;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getSign ()I
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/Side;
+	public static fun values ()[Lio/github/kaboom420/chart/Side;
+}
+
+public final class io/github/kaboom420/chart/Stage : java/lang/Enum {
+	public static final field AXES Lio/github/kaboom420/chart/Stage;
+	public static final field BACKGROUND Lio/github/kaboom420/chart/Stage;
+	public static final field CURSOR Lio/github/kaboom420/chart/Stage;
+	public static final field DRAWINGS Lio/github/kaboom420/chart/Stage;
+	public static final field FOREGROUND Lio/github/kaboom420/chart/Stage;
+	public static final field LAST_PRICE Lio/github/kaboom420/chart/Stage;
+	public static final field LEGEND Lio/github/kaboom420/chart/Stage;
+	public static final field OVERLAY Lio/github/kaboom420/chart/Stage;
+	public static final field PANE Lio/github/kaboom420/chart/Stage;
+	public static final field PRICE Lio/github/kaboom420/chart/Stage;
+	public static final field TRADES Lio/github/kaboom420/chart/Stage;
+	public static final field UNDERLAY Lio/github/kaboom420/chart/Stage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/Stage;
+	public static fun values ()[Lio/github/kaboom420/chart/Stage;
+}
+
+public final class io/github/kaboom420/chart/StudyLayers {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;)Lio/github/kaboom420/chart/StudyLayers;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/StudyLayers;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;ILjava/lang/Object;)Lio/github/kaboom420/chart/StudyLayers;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrors ()Ljava/util/Map;
+	public final fun getPanes ()Ljava/util/List;
+	public final fun getPending ()Ljava/util/Set;
+	public final fun getPlots ()Ljava/util/List;
+	public final fun getRibbons ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Tool : java/lang/Enum {
+	public static final field ARROW Lio/github/kaboom420/chart/Tool;
+	public static final field CHANNEL Lio/github/kaboom420/chart/Tool;
+	public static final field CROSS Lio/github/kaboom420/chart/Tool;
+	public static final field CURSOR Lio/github/kaboom420/chart/Tool;
+	public static final field ELLIPSE Lio/github/kaboom420/chart/Tool;
+	public static final field ERASER Lio/github/kaboom420/chart/Tool;
+	public static final field EXTENDED Lio/github/kaboom420/chart/Tool;
+	public static final field EXTENSION Lio/github/kaboom420/chart/Tool;
+	public static final field FIBONACCI Lio/github/kaboom420/chart/Tool;
+	public static final field HORIZONTAL Lio/github/kaboom420/chart/Tool;
+	public static final field HORIZONTAL_RAY Lio/github/kaboom420/chart/Tool;
+	public static final field MEASURE Lio/github/kaboom420/chart/Tool;
+	public static final field PRICE_RANGE Lio/github/kaboom420/chart/Tool;
+	public static final field RAY Lio/github/kaboom420/chart/Tool;
+	public static final field RECTANGLE Lio/github/kaboom420/chart/Tool;
+	public static final field TEXT Lio/github/kaboom420/chart/Tool;
+	public static final field TIME_RANGE Lio/github/kaboom420/chart/Tool;
+	public static final field TIME_ZONES Lio/github/kaboom420/chart/Tool;
+	public static final field TREND Lio/github/kaboom420/chart/Tool;
+	public static final field VERTICAL Lio/github/kaboom420/chart/Tool;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kaboom420/chart/Tool;
+	public static fun values ()[Lio/github/kaboom420/chart/Tool;
+}
+
+public final class io/github/kaboom420/chart/ToolbarKt {
+	public static final fun ChartEditor (Lio/github/kaboom420/chart/ChartState;Lio/github/kaboom420/chart/ChartControls;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ChartToolbar (Lio/github/kaboom420/chart/ChartState;Lio/github/kaboom420/chart/ChartControls;ILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/kaboom420/chart/Trade {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lio/github/kaboom420/chart/Side;Lio/github/kaboom420/chart/Fill;Lio/github/kaboom420/chart/Fill;DLjava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Double;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/kaboom420/chart/Side;Lio/github/kaboom420/chart/Fill;Lio/github/kaboom420/chart/Fill;DLjava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun asOf (I)Lio/github/kaboom420/chart/Trade;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/lang/Double;
+	public final fun component2 ()Lio/github/kaboom420/chart/Side;
+	public final fun component3 ()Lio/github/kaboom420/chart/Fill;
+	public final fun component4 ()Lio/github/kaboom420/chart/Fill;
+	public final fun component5 ()D
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Lio/github/kaboom420/chart/Side;Lio/github/kaboom420/chart/Fill;Lio/github/kaboom420/chart/Fill;DLjava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Double;)Lio/github/kaboom420/chart/Trade;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Trade;Ljava/lang/String;Lio/github/kaboom420/chart/Side;Lio/github/kaboom420/chart/Fill;Lio/github/kaboom420/chart/Fill;DLjava/lang/Double;Ljava/lang/Double;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/Double;ILjava/lang/Object;)Lio/github/kaboom420/chart/Trade;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveStop ()Ljava/lang/Double;
+	public final fun getActiveTarget ()Ljava/lang/Double;
+	public final fun getCashFlows ()Ljava/util/List;
+	public final fun getChanges ()Ljava/util/List;
+	public final fun getEntry ()Lio/github/kaboom420/chart/Fill;
+	public final fun getExit ()Lio/github/kaboom420/chart/Fill;
+	public final fun getExitReason ()Ljava/lang/String;
+	public final fun getFees ()D
+	public final fun getId ()Ljava/lang/String;
+	public final fun getReportedNet ()Ljava/lang/Double;
+	public final fun getRewardRisk ()Ljava/lang/Double;
+	public final fun getSide ()Lio/github/kaboom420/chart/Side;
+	public final fun getSize ()D
+	public final fun getStop ()Ljava/lang/Double;
+	public final fun getTabs ()Ljava/util/List;
+	public final fun getTarget ()Ljava/lang/Double;
+	public fun hashCode ()I
+	public final fun net (D)D
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/TradeBook {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun find (Ljava/lang/String;I)Lio/github/kaboom420/chart/Trade;
+	public final fun getSize ()I
+	public final fun visit (Lio/github/kaboom420/chart/Viewport;FLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun visit$default (Lio/github/kaboom420/chart/TradeBook;Lio/github/kaboom420/chart/Viewport;FLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class io/github/kaboom420/chart/TradeCard {
+	public static final field $stable I
+	public final fun getMark ()D
+	public final fun getModifier ()Landroidx/compose/ui/Modifier;
+	public final fun getOnDismiss ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnPin ()Lkotlin/jvm/functions/Function0;
+	public final fun getOptions ()Lio/github/kaboom420/chart/ChartOptions;
+	public final fun getPinned ()Z
+	public final fun getTimeAt ()Lkotlin/jvm/functions/Function1;
+	public final fun getTrade ()Lio/github/kaboom420/chart/Trade;
+}
+
+public final class io/github/kaboom420/chart/TradeCluster {
+	public static final field $stable I
+	public fun <init> (IIDDID)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()I
+	public final fun component6 ()D
+	public final fun copy (IIDDID)Lio/github/kaboom420/chart/TradeCluster;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/TradeCluster;IIDDIDILjava/lang/Object;)Lio/github/kaboom420/chart/TradeCluster;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getFirst ()I
+	public final fun getHigh ()D
+	public final fun getLast ()I
+	public final fun getLow ()D
+	public final fun getNet ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/TradeField {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Lio/github/kaboom420/chart/TradeField;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/TradeField;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/kaboom420/chart/TradeField;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmphasis ()I
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/TradeInspectorKt {
+	public static final fun TradeInspector (Lio/github/kaboom420/chart/Trade;DLandroidx/compose/ui/Modifier;Lio/github/kaboom420/chart/ChartOptions;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/kaboom420/chart/TradeTab {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;)Lio/github/kaboom420/chart/TradeTab;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/TradeTab;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Integer;ILjava/lang/Object;)Lio/github/kaboom420/chart/TradeTab;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableAt ()Ljava/lang/Integer;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/ValueTile {
+	public static final field $stable I
+	public fun <init> (DDDDIIZ)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Z
+	public final fun copy (DDDDIIZ)Lio/github/kaboom420/chart/ValueTile;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/ValueTile;DDDDIIZILjava/lang/Object;)Lio/github/kaboom420/chart/ValueTile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFirst ()D
+	public final fun getHasGap ()Z
+	public final fun getHigh ()D
+	public final fun getHighIndex ()I
+	public final fun getLast ()D
+	public final fun getLow ()D
+	public final fun getLowIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/Viewport {
+	public static final field $stable I
+	public fun <init> (DDFI)V
+	public final fun bounded (D)Lio/github/kaboom420/chart/Viewport;
+	public static synthetic fun bounded$default (Lio/github/kaboom420/chart/Viewport;DILjava/lang/Object;)Lio/github/kaboom420/chart/Viewport;
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()F
+	public final fun component4 ()I
+	public final fun copy (DDFI)Lio/github/kaboom420/chart/Viewport;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/Viewport;DDFIILjava/lang/Object;)Lio/github/kaboom420/chart/Viewport;
+	public final fun drag (F)Lio/github/kaboom420/chart/Viewport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBars ()D
+	public final fun getEndExclusive ()I
+	public final fun getLeft ()D
+	public final fun getRevealed ()I
+	public final fun getSpacing ()D
+	public final fun getStart ()I
+	public final fun getStride ()I
+	public final fun getWidth ()F
+	public fun hashCode ()I
+	public final fun indexAt (F)Ljava/lang/Integer;
+	public final fun nearest (F)Ljava/lang/Integer;
+	public fun toString ()Ljava/lang/String;
+	public final fun x (II)F
+	public static synthetic fun x$default (Lio/github/kaboom420/chart/Viewport;IIILjava/lang/Object;)F
+	public final fun zoom (DFDD)Lio/github/kaboom420/chart/Viewport;
+	public static synthetic fun zoom$default (Lio/github/kaboom420/chart/Viewport;DFDDILjava/lang/Object;)Lio/github/kaboom420/chart/Viewport;
+}
+
+public final class io/github/kaboom420/chart/VolumeAtPrice {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Iterable;D)V
+	public final fun footprintLayer (FZ)Lio/github/kaboom420/chart/ChartLayer;
+	public static synthetic fun footprintLayer$default (Lio/github/kaboom420/chart/VolumeAtPrice;FZILjava/lang/Object;)Lio/github/kaboom420/chart/ChartLayer;
+	public final fun forEachCell (Lio/github/kaboom420/chart/Viewport;DDLkotlin/jvm/functions/Function2;)V
+	public static synthetic fun forEachCell$default (Lio/github/kaboom420/chart/VolumeAtPrice;Lio/github/kaboom420/chart/Viewport;DDLkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public final fun getStep ()D
+	public final fun profile (Lio/github/kaboom420/chart/Viewport;DD)Ljava/util/List;
+	public static synthetic fun profile$default (Lio/github/kaboom420/chart/VolumeAtPrice;Lio/github/kaboom420/chart/Viewport;DDILjava/lang/Object;)Ljava/util/List;
+	public final fun profileLayer (FZ)Lio/github/kaboom420/chart/ChartLayer;
+	public static synthetic fun profileLayer$default (Lio/github/kaboom420/chart/VolumeAtPrice;FZILjava/lang/Object;)Lio/github/kaboom420/chart/ChartLayer;
+}
+
+public final class io/github/kaboom420/chart/VolumeCell {
+	public static final field $stable I
+	public fun <init> (IDDD)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun copy (IDDD)Lio/github/kaboom420/chart/VolumeCell;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/VolumeCell;IDDDILjava/lang/Object;)Lio/github/kaboom420/chart/VolumeCell;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()I
+	public final fun getBuy ()D
+	public final fun getPrice ()D
+	public final fun getSell ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/VolumeLevel {
+	public static final field $stable I
+	public fun <init> (DDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (DDD)Lio/github/kaboom420/chart/VolumeLevel;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/VolumeLevel;DDDILjava/lang/Object;)Lio/github/kaboom420/chart/VolumeLevel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuy ()D
+	public final fun getDelta ()D
+	public final fun getPrice ()D
+	public final fun getSell ()D
+	public final fun getTotal ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

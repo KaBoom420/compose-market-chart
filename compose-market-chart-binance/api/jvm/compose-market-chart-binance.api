@@ -1,0 +1,90 @@
+public final class io/github/kaboom420/chart/binance/BinanceChartKt {
+	public static final fun BinanceChart (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lio/github/kaboom420/binance/Interval;Lio/github/kaboom420/chart/binance/MarketFeed;IZZLio/github/kaboom420/chart/ChartControls;Lio/github/kaboom420/chart/ChartState;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Ljava/util/List;Ljava/util/List;Lio/github/kaboom420/chart/TradeBook;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class io/github/kaboom420/chart/binance/BinancePublicFeed : io/github/kaboom420/chart/binance/MarketFeed {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun observe (Lio/github/kaboom420/chart/binance/MarketRequest;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/kaboom420/chart/binance/LiveHistory {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun accept (Lio/github/kaboom420/chart/binance/QuoteUpdate;)Lio/github/kaboom420/chart/PriceHistory;
+	public final fun getHistory ()Lio/github/kaboom420/chart/PriceHistory;
+}
+
+public abstract interface class io/github/kaboom420/chart/binance/MarketFeed {
+	public abstract fun observe (Lio/github/kaboom420/chart/binance/MarketRequest;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/kaboom420/chart/binance/MarketRequest {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;I)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/kaboom420/binance/Interval;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Lio/github/kaboom420/binance/Interval;I)Lio/github/kaboom420/chart/binance/MarketRequest;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/binance/MarketRequest;Ljava/lang/String;Lio/github/kaboom420/binance/Interval;IILjava/lang/Object;)Lio/github/kaboom420/chart/binance/MarketRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInterval ()Lio/github/kaboom420/binance/Interval;
+	public final fun getLimit ()I
+	public final fun getSymbol ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/binance/PublicFeedKt {
+	public static final fun toChartCandle (Lio/github/kaboom420/binance/Candle;)Lio/github/kaboom420/chart/Candle;
+}
+
+public abstract interface class io/github/kaboom420/chart/binance/QuoteUpdate {
+}
+
+public final class io/github/kaboom420/chart/binance/QuoteUpdate$Retrying : io/github/kaboom420/chart/binance/QuoteUpdate {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lio/github/kaboom420/chart/binance/QuoteUpdate$Retrying;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/binance/QuoteUpdate$Retrying;ILjava/lang/String;ILjava/lang/Object;)Lio/github/kaboom420/chart/binance/QuoteUpdate$Retrying;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getSeconds ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/binance/QuoteUpdate$Snapshot : io/github/kaboom420/chart/binance/QuoteUpdate {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/github/kaboom420/chart/binance/QuoteUpdate$Snapshot;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/binance/QuoteUpdate$Snapshot;Ljava/util/List;ILjava/lang/Object;)Lio/github/kaboom420/chart/binance/QuoteUpdate$Snapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBars ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kaboom420/chart/binance/QuoteUpdate$Tick : io/github/kaboom420/chart/binance/QuoteUpdate {
+	public static final field $stable I
+	public fun <init> (Lio/github/kaboom420/chart/Candle;Z)V
+	public final fun component1 ()Lio/github/kaboom420/chart/Candle;
+	public final fun component2 ()Z
+	public final fun copy (Lio/github/kaboom420/chart/Candle;Z)Lio/github/kaboom420/chart/binance/QuoteUpdate$Tick;
+	public static synthetic fun copy$default (Lio/github/kaboom420/chart/binance/QuoteUpdate$Tick;Lio/github/kaboom420/chart/Candle;ZILjava/lang/Object;)Lio/github/kaboom420/chart/binance/QuoteUpdate$Tick;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBar ()Lio/github/kaboom420/chart/Candle;
+	public final fun getClosed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
