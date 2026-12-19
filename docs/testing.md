@@ -4,7 +4,7 @@
 
 ## Verify a download
 
-Download [SHA256SUMS](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/SHA256SUMS) and the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-starter.zip) from the same release. The starter includes the source, tested examples and the local Maven repository under `build/staging`. The separately downloadable [Dokka archive](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-dokka.zip) contains offline API documentation. The automatic GitHub source archives do not include prebuilt artifacts.
+Download [SHA256SUMS](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/SHA256SUMS) and the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip) from the same release. The starter includes the source, tested examples and the local Maven repository under `build/staging`. The separately downloadable [Dokka archive](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-dokka.zip) contains offline API documentation. The automatic GitHub source archives do not include prebuilt artifacts.
 
 ```sh
 # Linux, with just the starter and the checksum list
@@ -30,12 +30,12 @@ After the initial downloads, application tests use fixed data by default. Some G
 
 ## Verification matrix
 
-| Target | Checked for 0.1.0 |
+| Target | Checked for 0.1.1 |
 | --- | --- |
 | JVM on Linux and macOS Arm64 | Shared assertions, a four-year synthetic data index, Compose UI tests, extra tabs, controls and provider discovery |
-| Android | Host tests and 22 instrumented common tests on an API 34 emulator |
-| iOS | 22 common tests on an Arm64 iOS simulator, and compilation for Arm64 devices |
-| Browser | 22 common tests compiled to Kotlin/Wasm and run in headless Chrome |
+| Android | Host tests and 28 instrumented common tests on an API 34 emulator |
+| iOS | 28 common tests on an Arm64 iOS simulator, and compilation for Arm64 devices |
+| Browser | 28 common tests compiled to Kotlin/Wasm and run in headless Chrome |
 | Public feed, optional | JVM and Chrome candle snapshot and stream, with separate browser REST and WebSocket probes |
 | Distribution | Both modules, each with KMP metadata, JVM, Android, iOS Arm64, iOS Simulator Arm64 and Wasm JS publications |
 
@@ -49,6 +49,10 @@ This matrix does not imply a physical-device test or identical graphics performa
 # macOS with an Arm64 simulator and device SDK
 ./gradlew iosSimulatorArm64Test compileKotlinIosArm64
 ```
+
+### Editing and trade colors
+
+[Object tests](../src/commonTest/kotlin/io/github/kaboom420/chart/ObjectTest.kt) exercise all 18 drawing types, nested targets, locked shapes and the shared edit history. [Desktop interactions](../src/jvmTest/kotlin/io/github/kaboom420/chart/InteractionTest.kt) exercise mouse, touch and keyboard deletion and inspect the rendered colors across the exit boundary. The last fixture has a gross gain and a net loss after fees. [Indicator interactions](../compose-market-chart-binance/src/jvmTest/kotlin/io/github/kaboom420/chart/binance/ChartIndicatorInteractionTest.kt) check that selecting one of two EMA instances leaves the other intact.
 
 ### Live smoke checks
 
@@ -74,11 +78,11 @@ One Linux x86-64 software-rendering run used a 1440 × 900 Compose scene at dens
 
 | View | Maximum price tiles | Maximum raw bar reads | Median | 95th percentile |
 | --- | ---: | ---: | ---: | ---: |
-| 140 bars | 140 | 222 | 6.52 ms | 7.33 ms |
-| 16,384 bars | 270 | 22 | 10.09 ms | 10.75 ms |
-| Four-year overview | 549 | 23 | 20.48 ms | 21.95 ms |
+| 140 bars | 140 | 222 | 5.95 ms | 6.77 ms |
+| 16,384 bars | 270 | 22 | 9.31 ms | 9.58 ms |
+| Four-year overview | 549 | 23 | 20.16 ms | 21.02 ms |
 
-Building the price index took about 81 ms in this run. Generating and indexing the five sample series and positions took another 200 ms. The raw read count includes axes and position labels as well as candles. The series are already calculated for these timings. History downloads, parsing, strategy execution, viewport customizations and OS event delivery are outside the measured interval.
+Building the price index took about 102 ms in this run. Generating and indexing the five sample series and positions took another 208 ms. The raw read count includes axes and position labels as well as candles. The series are already calculated for these timings. History downloads, parsing, strategy execution, viewport customizations and OS event delivery are outside the measured interval.
 
 ### Why the overview costs less than a full scan
 

@@ -90,6 +90,9 @@ public data class Plot(
     public val includeInScale: Boolean = true,
     public val dash: Boolean = false,
 ) {
+    // Only the toolbar's own instances are removable. Host plots have no owner.
+    internal var study: StudyRef? = null
+
     init { require(width.value > 0 && width.value.isFinite() && baseline.isFinite()) }
 }
 

@@ -306,8 +306,12 @@ public final class io/github/kaboom420/chart/ChartState {
 	public final fun add (Lio/github/kaboom420/chart/Drawing;)V
 	public final fun adjustPrice (DD)V
 	public static synthetic fun adjustPrice$default (Lio/github/kaboom420/chart/ChartState;DDILjava/lang/Object;)V
+	public final fun clearHistory ()V
+	public final fun clearSelection ()V
+	public final fun deleteSelection ()Z
 	public final fun dismiss ()V
 	public final fun edit (ILio/github/kaboom420/chart/Drawing;)V
+	public final fun editStudies (Lio/github/kaboom420/chart/ChartControls;Lkotlin/jvm/functions/Function1;)V
 	public final fun fit (I)V
 	public final fun focus (ID)V
 	public static synthetic fun focus$default (Lio/github/kaboom420/chart/ChartState;IDILjava/lang/Object;)V
@@ -328,6 +332,8 @@ public final class io/github/kaboom420/chart/ChartState {
 	public final fun getPriceOffset ()D
 	public final fun getPriceZoom ()D
 	public final fun getSelectedDrawing ()Ljava/lang/Integer;
+	public final fun getSelectedStudy ()Lio/github/kaboom420/chart/ChartStudy;
+	public final fun getSelectionName ()Ljava/lang/String;
 	public final fun getStayInTool ()Z
 	public final fun getTool ()Lio/github/kaboom420/chart/Tool;
 	public final fun pin (Ljava/lang/String;)V
@@ -337,6 +343,8 @@ public final class io/github/kaboom420/chart/ChartState {
 	public final fun replaceDrawings (Ljava/util/List;)V
 	public final fun reset ()V
 	public final fun resetPrice ()V
+	public final fun selectDrawing (I)V
+	public final fun selectStudy (Lio/github/kaboom420/chart/ChartControls;Ljava/lang/String;)V
 	public final fun setDrawingColor-8_81llA (J)V
 	public final fun setLinkedBar (Ljava/lang/Integer;)V
 	public final fun setMagnet (Z)V

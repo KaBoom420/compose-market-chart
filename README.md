@@ -17,7 +17,7 @@
 
 **Interactive financial charts for Compose Multiplatform.** Drop a live BTCUSDT chart into a screen, plug in an independent data source, or draw your own layers. Inspect a position from entry to exit and rewind it one bar at a time. The same Kotlin code runs on desktop, Android, iOS and the web.
 
-**[v0.1.0](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.1.0)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
+**[v0.1.1](https://github.com/KaBoom420/compose-market-chart/releases/tag/v0.1.1)** &nbsp; · &nbsp; [Starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip) &nbsp; · &nbsp; [API reference](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-dokka.zip) &nbsp; · &nbsp; [SHA-256](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/SHA256SUMS) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
 <p align="center">
   <img src="docs/assets/trades.png" width="100%" alt="A synthetic 15-minute chart with two EMAs, RSI, an open position and a closed position with a detailed inspection card">
@@ -47,10 +47,10 @@ Defaults are BTCUSDT perpetual futures, 15 minutes, up to 499 bars, a live WebSo
 
 ### Try it on your desktop
 
-Download the **[starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-starter.zip)**, [check its digest](docs/testing.md#verify-a-download) and unpack it. Use JDK 21 and Python 3.9 or later. On Windows, substitute `gradlew.bat` for `./gradlew`.
+Download the **[starter ZIP](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip)**, [check its digest](docs/testing.md#verify-a-download) and unpack it. Use JDK 21 and Python 3.9 or later. On Windows, substitute `gradlew.bat` for `./gradlew`.
 
 ```sh
-cd compose-market-chart-0.1.0
+cd compose-market-chart-0.1.1
 python3 tools/bootstrap.py
 ./gradlew -p examples run
 ```
@@ -71,10 +71,10 @@ Install the local Maven repositories as shown in the [dependency guide](docs/int
 
 ```kotlin
 // Local history, custom data, price plots, drawings and trade cards
-implementation("io.github.kaboom420:compose-market-chart:0.1.0")
+implementation("io.github.kaboom420:compose-market-chart:0.1.1")
 
 // Or the full component, with indicators and a public market feed
-implementation("io.github.kaboom420:compose-market-chart-binance:0.1.0")
+implementation("io.github.kaboom420:compose-market-chart-binance:0.1.1")
 ```
 
 These coordinates resolve from the release archives. Maven Central publication is pending. The core depends on a small study interface and Compose. You can use the entire chart without Binance or the calculations library.
@@ -93,6 +93,8 @@ fun HistoryPanel(history: PriceHistory, modifier: Modifier = Modifier) {
 }
 ```
 
+Click inside a measurement or select a drawing or indicator line. Press **Delete** or use the toolbar. **Undo** restores the object with its settings. See [selection and edit history](docs/integration.md#selection-and-edit-history) to wire your own buttons.
+
 Omit `controls` for an uncluttered canvas. To keep the configured studies while hiding buttons, pass `toolbar = false`. The editor supports adding multiple instances of an indicator, changing inputs, styling individual lines, moving them to a pane, hiding and removing them.
 
 <p align="center">
@@ -108,6 +110,10 @@ With an indexed `history`, a position needs only an entry and a side. For an ope
 val trade = Trade("42", Side.LONG, Fill(12, 100.0), Fill(30, 106.0), stop = 98.0, target = 106.0)
 MarketChart(history, trades = listOf(trade))
 ```
+
+The faint bands show the original target and stop. A stronger fill spans the executed entry and exit. On the dark theme green means a net gain and red means a net loss, including on short positions. An open trade stays translucent.
+
+![Winning and losing long and short trades, then an open position](docs/assets/outcomes.png)
 
 The card shows fills, fees, risk and net P/L. Hover, tap or pin it. Use `tradeTabs` for custom pages loaded on demand, `tradeFooter` for buttons or `inspector` for your own card.
 

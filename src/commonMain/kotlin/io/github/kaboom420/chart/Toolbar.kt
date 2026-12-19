@@ -146,6 +146,7 @@ public fun ChartToolbar(
         }
         Chip("Undo", c, enabled = state.canUndo, onClick = state::undo)
         Chip("Redo", c, enabled = state.canRedo, onClick = state::redo)
+        state.selectionName?.let { label -> Chip("Delete $label", c, active = true) { state.deleteSelection() } }
         Chip("Fit", c, enabled = revealed > 0) { state.fit(revealed) }
         Chip("Reset", c, onClick = state::reset)
         Chip("Follow", c, state.following, onClick = state::follow)
@@ -185,8 +186,8 @@ public fun ChartEditor(state: ChartState, controls: ChartControls, modifier: Mod
                     when (page) {
                         ChartMenu.APPEARANCE -> Appearance(controls, state)
                         ChartMenu.DRAWINGS -> DrawingTools(controls, state)
-                        ChartMenu.STUDIES -> ActiveStudies(controls)
-                        ChartMenu.CATALOGUE -> Catalogue(controls)
+                        ChartMenu.STUDIES -> ActiveStudies(controls, state)
+                        ChartMenu.CATALOGUE -> Catalogue(controls, state)
                     }
                     Spacer(Modifier.size(2.dp))
                 }
@@ -265,6 +266,7 @@ private fun Appearance(controls: ChartControls, state: ChartState) {
 private fun DrawingTools(controls: ChartControls, state: ChartState) {
     val c = controls.options.colors
     Title("Select a tool, then click or drag on the price pane", c)
+    UiText("Select an object with the cursor, then press Delete or use the Delete button.", c.muted)
     Group {
         for (tool in Tool.entries) Chip(tool.title(), c, tool == state.tool) { state.tool = tool; controls.menu = null }
     }
@@ -276,6 +278,7 @@ private fun DrawingTools(controls: ChartControls, state: ChartState) {
         Chip("Keep drawing", c, state.stayInTool) { state.stayInTool = !state.stayInTool }
         Chip("Undo", c, enabled = state.canUndo, onClick = state::undo)
         Chip("Redo", c, enabled = state.canRedo, onClick = state::redo)
+        state.selectionName?.let { label -> Chip("Delete $label", c, active = true) { state.deleteSelection() } }
         Chip("Clear unlocked", c, enabled = state.drawings.any { !it.locked }) {
             state.replaceDrawings(state.drawings.filter(Drawing::locked))
         }
@@ -283,7 +286,11 @@ private fun DrawingTools(controls: ChartControls, state: ChartState) {
     if (state.drawings.isNotEmpty()) Title("Objects", c)
     for ((i, drawing) in state.drawings.withIndex()) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            UiText("${drawing.tool.title()} · ${drawing.start.bar}", drawing.color, Modifier.weight(1f), true)
+            UiText("${drawing.tool.title()} · ${drawing.start.bar}", drawing.color,
+                Modifier.weight(1f).clickable(enabled = !drawing.locked, onClickLabel = "Select drawing") {
+                    state.selectDrawing(i)
+                    controls.menu = null
+                }.padding(vertical = 8.dp), true)
             Chip(if (drawing.locked) "Unlock" else "Lock", c, drawing.locked) {
                 state.edit(i, drawing.copy(locked = !drawing.locked))
             }
@@ -305,14 +312,14 @@ internal fun Swatches(selected: Color, onClick: (Color) -> Unit) {
 }
 
 @Composable
-private fun ActiveStudies(controls: ChartControls) {
+private fun ActiveStudies(controls: ChartControls, state: ChartState) {
     val c = controls.options.colors
     Group {
         Chip("Add indicator", c, true) { controls.edit() }
         if (controls.studies.isNotEmpty()) {
             val show = controls.studies.none { it.visible }
             Chip(if (show) "Show all" else "Hide all", c) {
-                controls.studies.filter { it.visible != show }.forEach { controls.toggle(it.key) }
+                state.editStudies(controls) { studies.filter { it.visible != show }.forEach { toggle(it.key) } }
             }
         }
     }
@@ -332,18 +339,22 @@ private fun ActiveStudies(controls: ChartControls) {
                 UiText((params + source + destination).joinToString("   ·   "), if (study.visible) tone else c.muted, size = 12)
             }
             Group {
-                Chip(if (study.visible) "Hide" else "Show", c, study.visible) { controls.toggle(study.key) }
+                Chip(if (study.visible) "Hide" else "Show", c, study.visible) { state.editStudies(controls) { toggle(study.key) } }
+                Chip("Select", c, enabled = study.visible) {
+                    state.selectStudy(controls, study.key)
+                    controls.menu = null
+                }
                 Chip("Edit", c, enabled = spec != null) { controls.edit(study.key) }
-                Chip("Up", c, enabled = i > 0) { controls.move(study.key, i - 1) }
-                Chip("Down", c, enabled = i < controls.studies.lastIndex) { controls.move(study.key, i + 1) }
-                Chip("Remove", c) { controls.remove(study.key) }
+                Chip("Up", c, enabled = i > 0) { state.editStudies(controls) { move(study.key, i - 1) } }
+                Chip("Down", c, enabled = i < controls.studies.lastIndex) { state.editStudies(controls) { move(study.key, i + 1) } }
+                Chip("Remove", c) { state.editStudies(controls) { remove(study.key) } }
             }
         }
     }
 }
 
 @Composable
-private fun Catalogue(controls: ChartControls) {
+private fun Catalogue(controls: ChartControls, state: ChartState) {
     val c = controls.options.colors
     val library = controls.library
     if (library == null) {
@@ -359,7 +370,7 @@ private fun Catalogue(controls: ChartControls) {
     var selected by remember { mutableStateOf(current?.let { controls.definition(it.id) }) }
     val spec = selected
     if (spec != null) {
-        StudyEditor(controls, spec, current) {
+        StudyEditor(controls, state, spec, current) {
             if (current != null) controls.menu = ChartMenu.STUDIES else selected = null
         }
         return
@@ -382,7 +393,10 @@ private fun Catalogue(controls: ChartControls) {
             verticalAlignment = Alignment.CenterVertically) {
             UiText(item.id, c.selection, Modifier.widthIn(min = 70.dp), true)
             UiText(item.name, c.text, Modifier.weight(1f))
-            Chip("Add", c) { controls.add(item.id); controls.menu = null }
+            Chip("Add", c) {
+                state.editStudies(controls) { add(item.id) }
+                controls.menu = null
+            }
         }
     }
 }

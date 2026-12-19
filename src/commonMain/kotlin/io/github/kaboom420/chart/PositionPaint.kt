@@ -9,6 +9,19 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
+internal fun ChartColors.result(net: Double): Color = when {
+    net > 0.0 -> up
+    net < 0.0 -> down
+    else -> muted
+}
+
+// Distinct hues keep same-direction candles readable. Preserve custom palettes.
+private fun ChartColors.realized(net: Double): Color = when {
+    net > 0.0 && up == ChartColors.Dark.up -> Color(0xFF00B960)
+    net < 0.0 && down == ChartColors.Dark.down -> Color(0xFFEA344B)
+    else -> result(net)
+}
+
 internal fun Paint.positions() = with(scope) {
     val axis = frame.main
     clipRect(0f, axis.top, w, axis.bottom) {
@@ -16,8 +29,8 @@ internal fun Paint.positions() = with(scope) {
             val x0 = x(cluster.first)
             val x1 = x(cluster.last)
             val px = (x0 + x1) / 2
-            val c = if (cluster.net >= 0.0) colors.up else colors.down
-            line(px, axis.y(cluster.high), px, axis.y(cluster.low), c.copy(alpha = 0.38f), max(1.0f, x1 - x0))
+            val c = colors.result(cluster.net)
+            line(px, axis.y(cluster.high), px, axis.y(cluster.low), c.copy(alpha = 0.70f), max(1.0f, x1 - x0))
         }
         for (area in frame.positions) {
             val t = area.trade
@@ -26,31 +39,43 @@ internal fun Paint.positions() = with(scope) {
             val entry = area.entryY
             val end = area.endY
             val net = t.net(frame.mark)
-            val outcome = if (net >= 0.0) colors.up else colors.down
-            fun band(start: Float, finish: Float, level: Double?, color: Color) {
-                if (level == null || finish <= start) return
+            val closed = t.exit != null
+            val outcome = colors.result(net)
+
+            // The original bracket remains a ruler for the whole position. A later protection
+            // change is a line, never a new fill or a second realized amount.
+            fun bracket(level: Double?, color: Color) {
+                if (level == null) return
                 val py = axis.y(level)
-                rect(start, entry, finish, py, color.copy(alpha = 0.105f))
-                line(start, py, finish, py, color.copy(alpha = 0.9f), max(1f, 1.15f * d))
-                line(start, py, start, entry, color.copy(alpha = 0.42f))
-                line(finish, py, finish, entry, color.copy(alpha = 0.42f))
+                rect(left, entry, right, py, color.copy(alpha = 0.065f))
+                line(left, py, right, py, color.copy(alpha = 0.85f), max(1f, 1.1f * d))
+                line(left, py, left, entry, color.copy(alpha = 0.54f))
+                line(right, py, right, entry, color.copy(alpha = 0.54f))
             }
-            var bound = left
-            var stop = t.stop
-            var take = t.target
-            for (p in t.changes) {
-                val next = (x(p.bar) - view.spacing.toFloat() / 2).coerceIn(left, right)
-                band(bound, next, stop, colors.down)
-                band(bound, next, take, colors.up)
-                stop = p.stop
-                take = p.target
-                bound = next
+            bracket(t.stop, colors.down)
+            bracket(t.target, colors.up)
+            // Geometry is the observed price difference. The sign includes fees and cash flows.
+            // Until the exit is revealed only a light, dashed mark-to-market band is permitted.
+            val ink = if (closed) colors.realized(net).copy(alpha = 0.88f) else outcome.copy(alpha = 0.20f)
+            rect(left, entry, right, end, ink)
+            for ((i, change) in t.changes.withIndex()) {
+                fun edge(bar: Int) = (x(bar) - view.spacing.toFloat() / 2).coerceIn(left, right)
+                val from = edge(change.bar)
+                val until = t.changes.getOrNull(i + 1)?.let { edge(it.bar) } ?: right
+                if (until <= from) continue
+                fun trail(level: Double?, initial: Double?, color: Color) {
+                    if (level == null || level == initial) return
+                    val py = axis.y(level)
+                    line(from, py, until, py, colors.background.copy(alpha = 0.72f), 3f * d, dashed)
+                    line(from, py, until, py, color, 1.5f * d, dashed)
+                }
+                trail(change.stop, t.stop, colors.down)
+                trail(change.target, t.target, colors.up)
             }
-            band(bound, right, stop, colors.down)
-            band(bound, right, take, colors.up)
-            rect(left, entry, right, end, outcome.copy(alpha = if (t.exit == null) 0.24f else 0.20f))
-            line(left, entry, right, entry, colors.text.copy(alpha = 0.71f), max(1f, d), smallDash)
-            line(left, end, right, end, outcome.copy(alpha = 0.82f), max(1f, d), if (t.exit == null) dashed else null)
+            line(left, entry, right, entry, colors.text.copy(alpha = 0.86f), max(1f, d), smallDash)
+            // A fee-only loss and an exactly flat exit still have a visible result.
+            line(left, end, right, end, outcome, if (!closed) max(1f, d)
+                else if (abs(end - entry) < 3f * d) 3f * d else 1.6f * d, if (closed) null else dashed)
             if (right - left >= 8f * d) {
                 val a = x(t.entry.bar)
                 val b = x(t.exit?.bar ?: view.revealed - 1)
@@ -59,7 +84,11 @@ internal fun Paint.positions() = with(scope) {
             }
             if (style.tradeLabels && right - left > 64f * d) {
                 val badge = if (t.exit == null) "OPEN" else decimal(net, 2, true)
-                val text = if (right - left > (badge.length * 7f + 62f) * d) "${t.side.name}  $badge" else t.side.name
+                val text = when {
+                    right - left > (badge.length * 6.5f + 54f) * d -> "${t.side.name}  $badge"
+                    closed && right - left > (badge.length * 6.5f + 14f) * d -> badge
+                    else -> t.side.name
+                }
                 val start = max(view.start, t.entry.bar)
                 val until = min(view.endExclusive, (t.exit?.bar ?: view.revealed - 1) + 1)
                 val prices = frame.history.aggregate(start, until)
@@ -85,6 +114,7 @@ internal fun Paint.tradeFocus(state: ChartState, draggable: Boolean) = with(scop
         val tx = area.trade
         val prices = listOf(
             Triple("Entry", tx.entry.price, colors.text),
+            Triple("Exit", tx.exit?.price, colors.result(tx.net(frame.mark))),
             Triple("TP", tx.target, colors.up),
             Triple("SL", moving?.second ?: tx.stop, colors.down),
         )

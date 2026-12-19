@@ -139,7 +139,7 @@ public class ChartState(
         set(value) {
             mode = value
             pending = null
-            selectedDrawing = null
+            clearSelection()
         }
     private var mode by mutableStateOf(Tool.CURSOR)
 
@@ -159,12 +159,28 @@ public class ChartState(
     public var drawings: List<Drawing> by mutableStateOf(initialDrawings.toList())
         private set
 
-    /** Selected drawing, or null when no annotation is selected. */
+    /** Selected drawing index. Only one drawing or toolbar indicator can be selected. */
     public var selectedDrawing: Int? by mutableStateOf(null)
         internal set
 
-    private val undoStack = ArrayDeque<List<Drawing>>()
-    private val redoStack = ArrayDeque<List<Drawing>>()
+    internal var studySelection: StudyRef? by mutableStateOf(null)
+        private set
+
+    /** Current toolbar indicator, or null when the user has not selected an indicator. */
+    public val selectedStudy: ChartStudy? get() = studySelection?.value
+
+    /** Name of the selected, editable object. Strategy plots and trades are never editable. */
+    public val selectionName: String? get() = selectedDrawing?.let { drawings.getOrNull(it) }
+        ?.takeUnless { it.locked }?.tool?.title() ?: selectedStudy?.id
+
+    private sealed interface Edit
+    private data class Shapes(val items: List<Drawing>) : Edit
+    private data class Studies(
+        val owner: ChartControls, val previous: List<ChartStudy>, val current: List<ChartStudy>,
+    ) : Edit
+
+    private val undoStack = ArrayDeque<Edit>()
+    private val redoStack = ArrayDeque<Edit>()
 
     /** Whether an edit can be undone. */
     public var canUndo: Boolean by mutableStateOf(false)
@@ -248,6 +264,7 @@ public class ChartState(
 
     /** Keep the inspector open. Pass null to dismiss it. */
     public fun pin(id: String?) {
+        if (id != null) clearSelection()
         pinnedTrade = id
         if (id == null) {
             suppressHover = hoverTrade
@@ -264,6 +281,69 @@ public class ChartState(
         tool = Tool.CURSOR
     }
 
+    /** Clear selection without removing any user objects or changing the viewport. */
+    public fun clearSelection() {
+        selectedDrawing = null
+        studySelection = null
+    }
+
+    /** Choose an unlocked annotation in a custom object list. */
+    public fun selectDrawing(index: Int) {
+        require(index in drawings.indices && !drawings[index].locked)
+        dismiss()
+        selectedDrawing = index
+    }
+
+    /** Choose a user-added indicator by its stable [key], even if multiple instances use the same study. */
+    public fun selectStudy(controls: ChartControls, key: String) {
+        require(controls.studies.any { it.key == key })
+        dismiss()
+        studySelection = StudyRef(controls, key)
+    }
+
+    /** Remove the selected user object. Returns false if nothing editable was selected. */
+    public fun deleteSelection(): Boolean {
+        val index = selectedDrawing
+        val study = studySelection
+        when {
+            index != null && drawings.getOrNull(index)?.locked == false -> remove(index)
+            study != null && study.value != null -> editStudies(study.owner) { remove(study.key) }
+            else -> return false
+        }
+        return true
+    }
+
+    /**
+     * Group edits to the [controls] indicator list into one undo step. The built-in
+     * indicator editor already does this. Direct edits on ChartControls stay host-owned.
+     * Each independently editable chart should have its own ChartControls instance.
+     */
+    public fun editStudies(controls: ChartControls, edit: ChartControls.() -> Unit) {
+        val before = controls.studies
+        try {
+            edit(controls)
+        } catch (e: Throwable) {
+            controls.restore(before)
+            throw e
+        }
+        if (before == controls.studies) return
+        push(Studies(controls, before, controls.studies))
+        clearTransient()
+    }
+
+    /** Discard undo and redo steps without changing current studies or drawings. */
+    public fun clearHistory() {
+        undoStack.clear()
+        redoStack.clear()
+        clearTransient()
+    }
+
+    private fun push(edit: Edit) {
+        if (undoStack.size >= 100) undoStack.removeFirst()
+        undoStack.addLast(edit)
+        redoStack.clear()
+    }
+
     /** Add one annotation and record an undo step. */
     public fun add(drawing: Drawing) { replaceDrawings(drawings + drawing) }
 
@@ -278,10 +358,9 @@ public class ChartState(
     /** Replace all annotations in one undoable edit. */
     public fun replaceDrawings(value: List<Drawing>) {
         if (drawings == value) return
-        if (undoStack.size >= 100) undoStack.removeFirst()
-        undoStack.addLast(drawings)
-        redoStack.clear()
-        restore(value.toList())
+        push(Shapes(drawings))
+        drawings = value.toList()
+        clearTransient()
     }
 
     /**
@@ -307,14 +386,16 @@ public class ChartState(
         for (stack in listOf(undoStack, redoStack)) {
             var last = visible
             for (i in stack.indices.reversed()) {
-                val mapped = project(stack[i])
+                val shapes = stack[i] as? Shapes ?: continue
+                val mapped = project(shapes.items)
                 if (mapped == last) stack.removeAt(i) else {
-                    stack[i] = mapped
+                    stack[i] = Shapes(mapped)
                     last = mapped
                 }
             }
         }
-        restore(visible)
+        drawings = visible
+        clearTransient()
         left?.let { offset ->
             val bar = offset.toInt()
             left = locate(bar)?.let { it + (offset - bar) } ?: 0.0
@@ -327,25 +408,35 @@ public class ChartState(
         stopPreview = null
     }
 
-    /** Undo the latest edit, including removal and bulk replacement. */
-    public fun undo() {
-        if (undoStack.isEmpty()) return
-        redoStack.addLast(drawings)
-        restore(undoStack.removeLast())
-    }
+    /** Undo the latest drawing or indicator edit, including removal and bulk replacement. */
+    public fun undo() { applyLast(undoStack, redoStack) }
 
     /** Restore an undone edit. */
-    public fun redo() {
-        if (redoStack.isEmpty()) return
-        undoStack.addLast(drawings)
-        restore(redoStack.removeLast())
+    public fun redo() { applyLast(redoStack, undoStack) }
+
+    private fun applyLast(from: ArrayDeque<Edit>, to: ArrayDeque<Edit>) {
+        while (from.isNotEmpty()) {
+            when (val edit = from.removeLast()) {
+                is Shapes -> {
+                    to.addLast(Shapes(drawings))
+                    drawings = edit.items
+                }
+                is Studies -> {
+                    // A host might have replaced the list independently. Never undo over it.
+                    if (edit.owner.studies != edit.current) continue
+                    to.addLast(Studies(edit.owner, edit.current, edit.previous))
+                    edit.owner.restore(edit.previous)
+                }
+            }
+            break
+        }
+        clearTransient()
     }
 
-    private fun restore(value: List<Drawing>) {
-        drawings = value
+    private fun clearTransient() {
         canUndo = undoStack.isNotEmpty()
         canRedo = redoStack.isNotEmpty()
-        selectedDrawing = null
+        clearSelection()
         pending = null
         moving = null
     }

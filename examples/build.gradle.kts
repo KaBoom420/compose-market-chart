@@ -11,7 +11,7 @@ kotlin {
 
 dependencies {
     implementation(compose.desktop.currentOs)
-    implementation("io.github.kaboom420:compose-market-chart-binance:0.1.0")
+    implementation("io.github.kaboom420:compose-market-chart-binance:0.1.1")
 }
 
 compose.desktop {

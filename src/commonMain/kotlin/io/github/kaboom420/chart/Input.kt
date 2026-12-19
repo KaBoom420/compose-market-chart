@@ -51,10 +51,7 @@ internal fun ChartState.keyEvent(f: Frame, keyboard: KeyEvent): Boolean {
         keyboard.key == Key.DirectionRight -> setWindow(f, current.drag(-current.width * 0.1f))
         keyboard.key == Key.Plus || keyboard.key == Key.Equals -> setWindow(f, current.zoom(1.25, pivot))
         keyboard.key == Key.Minus -> setWindow(f, current.zoom(0.8, pivot))
-        keyboard.key == Key.Delete || keyboard.key == Key.Backspace -> {
-            val value = selectedDrawing ?: return false
-            if (value in drawings.indices && !drawings[value].locked) remove(value)
-        }
+        keyboard.key == Key.Delete || keyboard.key == Key.Backspace -> return deleteSelection()
         else -> return false
     }
     return true
@@ -64,7 +61,7 @@ private fun ChartState.cursor(f: Frame, p: Offset?, callbacks: Callbacks, inspec
     pointer = p
     val i = if (p != null && p.y in 0f..f.height) f.view.indexAt(p.x) else null
     if (i != cursorBar) { cursorBar = i; callbacks.inspect?.invoke(i) }
-    if (pinnedTrade != null || overCard) return
+    if (pinnedTrade != null || overCard || selectionName != null) return
     val hit = if (inspect && p != null && tool == Tool.CURSOR && stopPreview == null) f.tradeAt(p) else null
     val id = hit?.trade?.id
     if (id != suppressHover) suppressHover = null
@@ -81,6 +78,14 @@ private fun ChartState.clicked(f: Frame, p: Offset, callbacks: Callbacks) {
     when (tool) {
         Tool.ERASER -> drawing?.let { remove(it) }
         Tool.CURSOR -> {
+            clearSelection()
+            if (drawing == null) {
+                val study = f.studyHits.at(p)
+                if (study != null) {
+                    selectStudy(study.owner, study.key)
+                    return
+                }
+            }
             selectedDrawing = drawing
             val hit = f.tradeAt(p)
             if (drawing == null && hit != null) {
@@ -182,7 +187,7 @@ internal suspend fun PointerInputScope.input(
             prev = to
             startFrame = f
             dragging = Drag.NONE
-            shapeIndex = f.drawingAt(state, to)
+            shapeIndex = f.drawingAt(state, to, drag = true)
             stop = if (cb.changeStop != null) f.initialStopHit(to) else null
             state.cursor(f, to, cb, false)
             p.consume()
@@ -202,7 +207,10 @@ internal suspend fun PointerInputScope.input(
                     else -> Drag.VIEW
                 }
                 if (dragging == Drag.DRAW && state.pending == null) state.pending = initial.anchor(origin, state.magnet)
-                if (dragging == Drag.MOVE) state.selectedDrawing = shapeIndex
+                if (dragging == Drag.MOVE) {
+                    state.clearSelection()
+                    state.selectedDrawing = shapeIndex
+                }
             }
             val change = to - prev
             when (dragging) {
@@ -231,7 +239,8 @@ internal suspend fun PointerInputScope.input(
             when (dragging) {
                 Drag.NONE -> {
                     val doubleTap = p.uptimeMillis - tapAt < 320L && (to - tapPos).getDistance() < 7 * f.density
-                    if (doubleTap && state.tool == Tool.CURSOR && f.tradeAt(to) == null && f.drawingAt(state, to) == null) {
+                    if (doubleTap && state.tool == Tool.CURSOR && f.tradeAt(to) == null &&
+                        f.drawingAt(state, to) == null && f.studyHits.at(to) == null) {
                         if (to.x >= f.view.width) state.resetPrice() else state.reset()
                         tapAt = -1000L
                     } else {

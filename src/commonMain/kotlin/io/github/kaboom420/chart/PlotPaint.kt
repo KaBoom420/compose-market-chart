@@ -1,6 +1,7 @@
 package io.github.kaboom420.chart
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
@@ -51,11 +52,14 @@ internal fun Paint.ribbons(axis: Axis, list: List<Ribbon>) = with(scope) {
     }
 }
 
-internal fun Paint.plots(axis: Axis, list: List<Plot>) = with(scope) {
+internal fun Paint.plots(axis: Axis, list: List<Plot>, selected: StudyRef?) = with(scope) {
     clipRect(0f, axis.top, w, axis.bottom) {
         for (p in list) {
             if (!p.visible) continue
-            val stroke = p.width.value * d
+            val active = selected != null && selected == p.study
+            val stroke = (p.width.value + if (active) 1.8f else 0f) * d
+            val hits = p.study?.let { StudyHits.Stroke(it, axis, 5f * d + stroke / 2f) }
+            if (hits != null) frame.studyHits.strokes += hits
             val histogram = p.type == PlotType.HISTOGRAM
             val base = axis.y(p.baseline)
             val path = Path()
@@ -75,6 +79,16 @@ internal fun Paint.plots(axis: Axis, list: List<Plot>) = with(scope) {
                 if (!value.isFinite()) { disconnect(); return }
                 val xx = x(at)
                 val yy = axis.y(value)
+                if (hits != null) {
+                    when {
+                        p.type == PlotType.CROSSES || p.type == PlotType.DOTS -> hits.add(xx, yy)
+                        previousY.isFinite() && p.type == PlotType.STEP -> {
+                            hits.add(previousX, previousY, xx, previousY)
+                            hits.add(xx, previousY, xx, yy)
+                        }
+                        previousY.isFinite() -> hits.add(previousX, previousY, xx, yy)
+                    }
+                }
                 when (p.type) {
                     PlotType.CROSSES -> {
                         line(xx - stroke, yy, xx + stroke, yy, p.color, max(1f, d))
@@ -107,6 +121,10 @@ internal fun Paint.plots(axis: Axis, list: List<Plot>) = with(scope) {
                 if (histogram) {
                     val px = view.x(first, until)
                     val thickness = max(1f, ((until - first) * view.spacing * style.bodyFraction).toFloat())
+                    val lo = axis.y(min(p.baseline, b.low))
+                    val hi = axis.y(max(p.baseline, b.high))
+                    if (lo != hi) hits?.add(px, lo, px, hi, thickness / 2f)
+                    if (active) line(px, lo, px, hi, colors.selection, thickness + 2f * d)
                     if (b.low < p.baseline) line(px, base, px, axis.y(b.low), p.negative, thickness)
                     if (b.high > p.baseline) line(px, base, px, axis.y(b.high), p.color, thickness)
                 } else if (until == first + 1) {
@@ -124,9 +142,11 @@ internal fun Paint.plots(axis: Axis, list: List<Plot>) = with(scope) {
                     if (previousY.isFinite()) {
                         val open = axis.y(b.first)
                         if (previousY < min(top, bottom) || previousY > max(top, bottom)) {
+                            hits?.add(previousX, previousY, x(first), open)
                             line(previousX, previousY, x(first), open, p.color, stroke)
                         }
                     }
+                    hits?.add(px, top, px, bottom)
                     rect(px - half, top, px + half, bottom, p.color.copy(alpha = p.color.alpha * 0.72f))
                     if (!b.hasGap) {
                         previousX = x(until - 1)
@@ -192,7 +212,12 @@ internal fun Paint.labels(plots: List<Plot>, cursor: Int?) {
         if (!style.legend) return@clipRect
         fun row(title: String?, list: List<Plot>, digits: Int) {
             var xx = indent
-            if (!title.isNullOrBlank()) xx += label(title, xx, y, colors.text, bold = true) + 14f * d
+            if (!title.isNullOrBlank()) {
+                xx += label(title, xx, y, colors.text, bold = true) + 14f * d
+                list.firstOrNull { it.visible }?.study?.let {
+                    frame.studyHits.labels += Rect(indent, y - 10 * d, xx, y + 10 * d) to it
+                }
+            }
             val visible = list.filter(Plot::visible)
             for ((i, p) in visible.withIndex()) {
                 val value = p.samples[current]
@@ -203,8 +228,10 @@ internal fun Paint.labels(plots: List<Plot>, cursor: Int?) {
                     break
                 }
                 val ink = if (p.type == PlotType.HISTOGRAM && value < p.baseline) p.negative else p.color
+                val left = xx
                 xx += label(name, xx, y, ink) + 6f * d
                 xx += label(str, xx, y, ink, bold = true) + 18f * d
+                p.study?.let { frame.studyHits.labels += Rect(left, y - 10 * d, xx - 6 * d, y + 10 * d) to it }
             }
         }
         if (frame.main.height > y + 10f * d) row(null, plots, style.decimals)

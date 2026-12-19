@@ -142,6 +142,12 @@ public fun MarketChart(
             density, options, available, plots, panes, book,
         )
     }
+    // Seeking backward must not leave an invisible annotation armed for deletion.
+    val selection = state.selectedDrawing
+    LaunchedEffect(state, selection, options.showDrawings, available) {
+        val at = selection?.let { state.drawings.getOrNull(it)?.availableAt }
+        if (at != null && (!options.showDrawings || at >= available)) state.clearSelection()
+    }
     val latest by rememberUpdatedState(f)
     val description = buildString {
         append(options.symbol.ifBlank { "Market chart" })
@@ -155,6 +161,7 @@ public fun MarketChart(
             if (f != null) {
                 Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                     val p = Paint(this, f, measure)
+                    f.studyHits.strokes.clear()
                     p.pass(layers, Stage.BACKGROUND) {}
                     p.pass(layers, Stage.AXES) { p.axes() }
                     p.pass(layers, Stage.UNDERLAY) {
@@ -163,12 +170,12 @@ public fun MarketChart(
                     }
                     p.pass(layers, Stage.TRADES) { p.positions() }
                     p.pass(layers, Stage.PRICE) { p.candles() }
-                    p.pass(layers, Stage.OVERLAY) { p.plots(f.main, plots) }
+                    p.pass(layers, Stage.OVERLAY) { p.plots(f.main, plots, state.studySelection) }
                     f.panes.forEachIndexed { index, (config, axis) ->
                         p.pass(layers, Stage.PANE, index) {
                             p.ribbons(axis, config.ribbons)
                             p.guides(axis, config.guides)
-                            p.plots(axis, config.plots)
+                            p.plots(axis, config.plots, state.studySelection)
                         }
                     }
                     p.pass(layers, Stage.LAST_PRICE) { p.currentPrice() }
@@ -177,6 +184,7 @@ public fun MarketChart(
                 Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                     val p = Paint(this, f, measure)
                     p.pass(layers, Stage.DRAWINGS, state = state) { p.annotations(state) }
+                    f.studyHits.labels.clear()
                     p.pass(layers, Stage.LEGEND, state = state) { p.labels(plots, state.cursorBar ?: state.linkedBar) }
                     p.tradeFocus(state, onStopChange != null)
                     p.pass(layers, Stage.CURSOR, state = state) { p.crosshair(state) }

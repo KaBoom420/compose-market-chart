@@ -28,6 +28,10 @@ import kotlin.coroutines.coroutineContext
  */
 public expect fun installedStudies(): StudyLibrary?
 
+internal data class StudyRef(val owner: ChartControls, val key: String) {
+    val value: ChartStudy? get() = owner.studies.find { it.key == key }
+}
+
 /** Available pages in the optional toolbar. */
 public enum class ChartMenu {
     /** Chart, appearance and price-scale settings. */
@@ -92,6 +96,11 @@ public class ChartControls(
     /** Current configuration in drawing order. */
     public var studies: List<ChartStudy> by mutableStateOf(studies.toList())
         private set
+
+    internal fun restore(snapshot: List<ChartStudy>) {
+        studies = snapshot
+        if (snapshot.none { it.key == editing }) editing = null
+    }
 
     /** Current built-in editor or null when closed. */
     public var menu: ChartMenu? by mutableStateOf(null)
@@ -295,7 +304,7 @@ public fun rememberStudyLayers(history: PriceHistory, controls: ChartControls): 
             }
             val name = if (overlay && i == 0 || samples.size == 1) label else spec.outputs[i]
             Plot(if (!overlay && samples.size == 1) "" else name, data, color, kind, item.width,
-                i !in item.hiddenOutputs, if (kind == PlotType.HISTOGRAM) colors.down else color)
+                i !in item.hiddenOutputs, if (kind == PlotType.HISTOGRAM) colors.down else color).also { it.study = StudyRef(controls, item.key) }
         }
         val channel = if (!item.fill) emptyList() else when {
             spec.id == "ICHIMOKU" && lines.size == 4 && lines[2].visible && lines[3].visible ->

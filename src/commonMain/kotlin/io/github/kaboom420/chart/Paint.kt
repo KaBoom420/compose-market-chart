@@ -122,9 +122,17 @@ internal class Paint(val scope: DrawScope, val frame: Frame, private val text: T
         val firstX = frame.tiles.firstOrNull()?.let { view.x(it.first, it.last + 1) } ?: 0f
         val wick = max(1f, d)
         val tiny = view.spacing < 0.9 * d
+        // TradeBook emits intervals in entry order. A single sweep also handles overlap.
+        var positionIndex = 0
+        var filledThrough = Float.NEGATIVE_INFINITY
         clipRect(0f, axis.top, w, mainBottom) {
             for ((first, last, _, b) in frame.tiles) {
                 val px = view.x(first, last + 1)
+                while (positionIndex < frame.positions.size && frame.positions[positionIndex].bounds.left <= px) {
+                    val area = frame.positions[positionIndex++]
+                    if (area.trade.exit != null) filledThrough = max(filledThrough, area.bounds.right)
+                }
+                val accent = px <= filledThrough && !tiny
                 val open = axis.y(b.open)
                 val high = axis.y(b.high)
                 val low = axis.y(b.low)
@@ -169,6 +177,17 @@ internal class Paint(val scope: DrawScope, val frame: Frame, private val text: T
                     val hollow = mode == ChartType.HOLLOW && up && bodyWidth > 2 * d
                     val top = min(open, close)
                     val bottom = max(top + wick, max(open, close))
+                    if (accent) {
+                        // Keep a candle readable even when its color matches a realized trade.
+                        val rim = colors.background.copy(alpha = 0.88f)
+                        if (style.wicks) {
+                            line(px, high, px, top, rim, wick + 1.8f * d)
+                            line(px, bottom, px, low, rim, wick + 1.8f * d)
+                        }
+                        if (bodyWidth > 1.5f * d) {
+                            drawRect(rim, Offset(left, top), Size(bodyWidth, bottom - top), style = Stroke(1.9f * d))
+                        }
+                    }
                     if (style.wicks || tiny) {
                         if (hollow) {
                             line(px, high, px, top, color, wick)

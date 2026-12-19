@@ -4,7 +4,7 @@
 
 ## Install the artifacts
 
-Download and [verify](testing.md#verify-a-download) the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.0/compose-market-chart-0.1.0-starter.zip). Extract it, enter the directory and run `python3 tools/bootstrap.py`. It checks two independent companion releases against pinned SHA-256 digests, then installs their Maven repositories into `.market-deps`. To use files you already downloaded, run `python3 tools/bootstrap.py --archives /path/to/archives` with the original starter filenames in that directory.
+Download and [verify](testing.md#verify-a-download) the [starter](https://github.com/KaBoom420/compose-market-chart/releases/download/v0.1.1/compose-market-chart-0.1.1-starter.zip). Extract it, enter the directory and run `python3 tools/bootstrap.py`. It checks two independent companion releases against pinned SHA-256 digests, then installs their Maven repositories into `.market-deps`. To use files you already downloaded, run `python3 tools/bootstrap.py --archives /path/to/archives` with the original starter filenames in that directory.
 
 Copy the following directories into your application root. The directory you copy should contain `io/github/kaboom420` as its first package path.
 
@@ -37,7 +37,7 @@ In a Compose Multiplatform project, choose a dependency set in `build.gradle.kts
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kaboom420:compose-market-chart:0.1.0")
+            implementation("io.github.kaboom420:compose-market-chart:0.1.1")
             // Optional. Remove this line for a renderer and the study interfaces alone.
             implementation("io.github.kaboom420:kmp-market-indicators:0.1.0")
         }
@@ -45,7 +45,7 @@ kotlin {
 }
 ```
 
-For the live shortcut use `implementation("io.github.kaboom420:compose-market-chart-binance:0.1.0")` instead. It brings in the chart, the indicator engine and Binance KMP Connector 0.2.0. Use the root coordinates and allow Gradle to select the target variant. The [example](../examples) uses only staged artifacts, so it doubles as an independent consumer test.
+For the live shortcut use `implementation("io.github.kaboom420:compose-market-chart-binance:0.1.1")` instead. It brings in the chart, the indicator engine and Binance KMP Connector 0.2.0. Use the root coordinates and allow Gradle to select the target variant. The [example](../examples) uses only staged artifacts, so it doubles as an independent consumer test.
 
 The releases use Kotlin 2.5.0, Compose Multiplatform 1.13.0 and Java 17 bytecode on the JVM. Android requires API 26 or higher. Include the relevant Compose platform runtime in the application, such as `compose.desktop.currentOs` on desktop. For network access Android needs `<uses-permission android:name="android.permission.INTERNET" />` in the application manifest. Apple targets are Arm64.
 
@@ -145,6 +145,27 @@ fun WithStudies(history: PriceHistory) {
 A key identifies a particular instance. Use `controls.add`, `toggle`, `put`, `remove` or `move` for custom controls. Options supplied to `rememberChartControls` initialize the instance. After composition, update `controls.options` directly. With controls present they own display options. The [indicator catalogue](https://github.com/KaBoom420/kmp-market-indicators/blob/v0.1.0/docs/catalogue.md) lists identifiers, parameter spelling and outputs.
 
 For independent overlays, use `Plot("Model", Samples(values))`. A NaN breaks the line. Supply `Pane` for its own scale and guides. Plot values share the raw index axis. Reuse `Samples` until its input changes. Call `refreshTail(firstChanged, newSize)` after updating a backing array. Indicators are evaluated from the source, including while price bodies show Heikin-Ashi values.
+
+## Selection and edit history
+
+Keep a separate `ChartState` and `ChartControls` for each editable chart. With the cursor active, click or tap an annotation, a toolbar indicator line, or its label. An outline or indicator stroke thickens on selection. A measurement also accepts a click inside its shaded rectangle. Grab a handle to move it. Dragging over an unselected fill can still pan the chart.
+
+Press Delete or Backspace with the chart focused. The toolbar also offers a contextual Delete button and Undo and Redo for touch devices. Ctrl or Cmd with Z undoes an edit. Add Shift to redo. Escape cancels the selection. Locked annotations, application-supplied plots and trade history cannot be deleted with these actions.
+
+For a custom toolbar, bind the enabled state of your buttons to `state.selectionName != null`, `state.canUndo` and `state.canRedo`. Call `state.deleteSelection()`, `state.undo()` and `state.redo()`. A custom object list can call `state.selectDrawing(index)`, `state.selectStudy(controls, key)` or `state.clearSelection()`.
+
+The built-in editor records drawing and indicator edits together. Wrap direct changes to an indicator list in `editStudies` to make them a single undo step. The example requires a study provider.
+
+```kotlin
+state.editStudies(controls) {
+    add("EMA", mapOf("Length" to 9.0))
+    add("EMA", mapOf("Length" to 21.0))
+}
+state.undo() // Remove both
+state.redo() // Restore both with their original keys and parameters
+```
+
+Calls made directly to `controls` remain under the control of the host. A new edit discards redo history. The history contains up to 100 edits in memory. Use `state.clearHistory()` to discard the edit stacks while keeping the current objects.
 
 ## Draw and replace layers
 

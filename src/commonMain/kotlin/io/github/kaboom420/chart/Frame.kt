@@ -153,6 +153,7 @@ internal class Frame(
     val options: ChartOptions,
     val density: Float,
 ) {
+    val studyHits = StudyHits()
     val height: Float get() = panes.lastOrNull()?.axis?.bottom ?: main.bottom
     fun axisAt(y: Float): Axis = if (y < main.bottom) main else panes.firstOrNull { it.axis.bottom >= y }?.axis ?: main
     fun anchor(pos: Offset, magnet: Boolean): Anchor? {

@@ -18,7 +18,7 @@ import io.github.kaboom420.indicators.StudySpec
 
 @Composable
 internal fun StudyEditor(
-    controls: ChartControls, spec: StudySpec, current: ChartStudy?, back: () -> Unit,
+    controls: ChartControls, state: ChartState, spec: StudySpec, current: ChartStudy?, back: () -> Unit,
 ) {
     val c = controls.options.colors
     fun base(value: Double) = value.toString().removeSuffix(".0")
@@ -89,8 +89,10 @@ internal fun StudyEditor(
                 val next = draft.copy(values = numbers, levels = lines)
                 require(next.hiddenOutputs.size < spec.outputs.size) { "Show at least one line" }
                 spec.open(numbers, next.source ?: spec.source)
-                val entry = current ?: controls.add(spec.id, numbers, next.source)
-                controls.put(next.copy(key = entry.key))
+                state.editStudies(controls) {
+                    val entry = current ?: add(spec.id, numbers, next.source)
+                    put(next.copy(key = entry.key))
+                }
                 controls.menu = null
             } catch (failure: IllegalArgumentException) {
                 error = failure.message ?: "Check input values"

@@ -34,7 +34,7 @@ Heikin-Ashi uses the average of the four raw prices for the close. The first ope
 - Rectangle, ellipse, measurement, parallel channel, arrow, text, time range and price range.
 - Fibonacci retracement, extension and time zones.
 
-Use one or two anchors, drag handles, move an annotation, lock it or remove it. Magnet mode snaps to a raw OHLC price. Undo/redo tracks the last 100 edits. Each drawing has an earliest visible bar. To persist drawings in your app, store the list from `ChartState.drawings` along with instrument, timeframe and anchor timestamps. Restore with `initialDrawings`.
+Use one or two anchors, drag handles, move an annotation, lock it or remove it. Magnet mode snaps to a raw OHLC price. Click inside a filled region such as a measurement to select it. You can also click a toolbar indicator line or its legend. Undo and redo share the last 100 drawing and indicator edits. Each drawing has an earliest visible bar. To persist drawings in your app, store the list from `ChartState.drawings` along with instrument, timeframe and anchor timestamps. Restore with `initialDrawings`.
 
 | Keyboard command | Result |
 | --- | --- |
@@ -43,7 +43,7 @@ Use one or two anchors, drag handles, move an annotation, lock it or remove it. 
 | Home, End, 0 | Start of history, live edge, reset |
 | Ctrl or Cmd with Z | Undo |
 | Ctrl or Cmd with Shift+Z or Y | Redo |
-| Backspace or Delete | Remove selected unlocked drawing |
+| Backspace or Delete | Remove the selected unlocked drawing or toolbar indicator |
 | Escape | Dismiss transient controls |
 
 ## Volume profile and footprint
@@ -66,7 +66,7 @@ MarketChart(history, layers = listOf(volume.profileLayer(), volume.footprintLaye
 
 The footprint color indicates the sign of buy volume minus sell volume. Intensity reflects total size. At high zoom, quantities read **sell × buy**. At low zoom the layer skips cells below the configured bar width, keeping panning responsive. Build the immutable index once per dataset. Prefer pre-aggregated cells for tick archives. The chart cannot infer aggressor direction, hidden orders or a liquidation map from candles.
 
-## Coverage in 0.1.0
+## Coverage in 0.1.1
 
 | Capability | Scope |
 | --- | --- |

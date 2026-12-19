@@ -11,7 +11,11 @@ val position = Trade("paper-1", Side.LONG, Fill(5, 100.0), stop = 98.0, target =
 MarketChart(history, trades = listOf(position))
 ```
 
-The fill index is zero-based on the original timeline. Positions retain their original indices at every zoom level. A position without an exit stays open and uses the latest **revealed** close as its mark. The three regions show initial risk, potential reward and the actual or current outcome. Protection changes split the risk and reward regions at their effective bar.
+The fill index is zero-based on the original timeline. Positions retain their original indices at every zoom level. A position without an exit stays open and uses the latest **revealed** close as its mark. The three regions show initial risk, potential reward and the actual or current outcome. Original protection remains visible in faint bands. Later stop and target adjustments have dashed lines starting on their effective bars.
+
+![Two longs, two shorts and an open position on generated candles](assets/outcomes.png)
+
+On the default dark theme, a closed trade has a green fill for a gain and a red fill for a loss. A flat result uses the muted color. The vertical distance is the move between the two fills. The color follows the net after fees and cash flows, or `reportedNet` when supplied. A fee-only loss therefore shows a red exit line even at a flat price. Candle outlines preserve contrast. Rewinding before the exit restores a translucent live mark without disclosing the future result.
 
 ## Describe the full life of a trade
 
